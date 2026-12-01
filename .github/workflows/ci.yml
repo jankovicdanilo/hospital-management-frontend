@@ -1,0 +1,121 @@
+name: Frontend CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: frontend-ci-${{ github.event_name == 'pull_request' && github.ref || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      VITE_AUTH_SERVICE_URL: ${{ vars.VITE_AUTH_SERVICE_URL }}
+      VITE_QUERY_SERVICE_SERVICE_URL: ${{ vars.VITE_QUERY_SERVICE_SERVICE_URL }}
+      VITE_COMMAND_SERVICE_SERVICE_URL: ${{ vars.VITE_COMMAND_SERVICE_SERVICE_URL }}
+      VITE_APPOINTMENT_SERVICE_URL: ${{ vars.VITE_APPOINTMENT_SERVICE_URL }}
+      VITE_INVOICE_SERVICE_URL: ${{ vars.VITE_INVOICE_SERVICE_URL }}
+      VITE_STATISTICS_SERVICE_URL: ${{ vars.VITE_STATISTICS_SERVICE_URL }}
+
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Check that the six API addresses are set
+        run: |
+          missing=0
+          for v in VITE_AUTH_SERVICE_URL VITE_QUERY_SERVICE_SERVICE_URL VITE_COMMAND_SERVICE_SERVICE_URL \
+                   VITE_APPOINTMENT_SERVICE_URL VITE_INVOICE_SERVICE_URL VITE_STATISTICS_SERVICE_URL; do
+            if [ -z "${!v}" ]; then
+              echo "::error::The repository variable $v is not set"
+              missing=1
+            fi
+          done
+          exit $missing
+
+      - name: Lint
+        run: npm run lint
+
+      # Remove --passWithNoTests once the project has tests, so an empty test run fails
+      - name: Test
+        run: npm run --if-present test -- --passWithNoTests
+
+      - name: Type check and build
+        run: npm run build
+
+      - name: Keep the build for the deploy job
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist
+          retention-days: 7
+          if-no-files-found: error
+
+  deploy:
+    needs: build-and-test
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && vars.AUTO_DEPLOY == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: production
+    concurrency:
+      group: frontend-deploy
+      cancel-in-progress: false
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+      SITE_URL: https://hospital-management-frontend.jankovic-danilo23.workers.dev
+
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@v4
+
+      - name: Download the tested build
+        uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Deploy to Cloudflare
+        run: npx --yes wrangler@4 deploy
+
+      - name: Check that the live site serves the new build
+        run: |
+          asset="$(grep -o '/assets/index-[^"]*\.js' dist/index.html | head -1)"
+          if [ -z "$asset" ]; then
+            echo "::error::No main script found in dist/index.html"
+            exit 1
+          fi
+          for i in $(seq 1 12); do
+            if curl -fsS "$SITE_URL/" | grep -q "$asset"; then
+              echo "The live site serves $asset"
+              exit 0
+            fi
+            echo "attempt $i: not live yet"
+            sleep 10
+          done
+          echo "::error::The live site does not serve $asset"
+          exit 1
