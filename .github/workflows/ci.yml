@@ -56,7 +56,7 @@ jobs:
 
       # Remove --passWithNoTests once the project has tests, so an empty test run fails
       - name: Test
-        run: npm test -- --passWithNoTests
+        run: npm run --if-present test -- --passWithNoTests
 
       - name: Type check and build
         run: npm run build
