@@ -1,10 +1,12 @@
 import type { VersionInfo } from '../types/version';
-import { throwApiError } from './apiErrors';
+import { requireBaseUrl, throwApiError } from './apiErrors';
 
-const BASE_URL = import.meta.env.VITE_AUTH_SERVICE_URL as string;
+function baseUrl(): string {
+  return requireBaseUrl(import.meta.env.VITE_AUTH_SERVICE_URL, 'VITE_AUTH_SERVICE_URL');
+}
 
 export async function getVersion(): Promise<VersionInfo> {
-  const response = await fetch(`${BASE_URL}/version`);
+  const response = await fetch(`${baseUrl()}/version`);
 
   if (!response.ok) {
     return throwApiError(response);
