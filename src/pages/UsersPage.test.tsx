@@ -8,12 +8,12 @@ import * as userApi from '../api/user';
 vi.mock('../api/user');
 
 describe('UsersPage', () => {
-  it('shows a loading state while users are being fetched', () => {
+  it('shows a loading state while users are being fetched', async () => {
     vi.mocked(userApi.getUsers).mockReturnValue(new Promise(() => {}));
 
     renderWithAuth(<UsersPage />);
 
-    expect(screen.getByText('Loading…')).toBeInTheDocument();
+    expect(await screen.findByText('Loading…')).toBeInTheDocument();
   });
 
   it('shows an empty state when there are no users', async () => {

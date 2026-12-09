@@ -8,12 +8,12 @@ import * as procedureApi from '../api/procedure';
 vi.mock('../api/procedure');
 
 describe('ProceduresPage', () => {
-  it('shows a loading state while procedures are being fetched', () => {
+  it('shows a loading state while procedures are being fetched', async () => {
     vi.mocked(procedureApi.getProcedures).mockReturnValue(new Promise(() => {}));
 
     renderWithAuth(<ProceduresPage />);
 
-    expect(screen.getByText('Loading…')).toBeInTheDocument();
+    expect(await screen.findByText('Loading…')).toBeInTheDocument();
   });
 
   it('shows an empty state when there are no procedures', async () => {

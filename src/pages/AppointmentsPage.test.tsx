@@ -17,13 +17,13 @@ function stubFilterLists() {
 }
 
 describe('AppointmentsPage', () => {
-  it('shows a loading state while the week is being fetched', () => {
+  it('shows a loading state while the week is being fetched', async () => {
     stubFilterLists();
     vi.mocked(appointmentApi.getAppointmentsByWeek).mockReturnValue(new Promise(() => {}));
 
     renderWithAuth(<AppointmentsPage />);
 
-    expect(screen.getByText('Loading appointments…')).toBeInTheDocument();
+    expect(await screen.findByText('Loading appointments…')).toBeInTheDocument();
   });
 
   it('shows an empty grid when there are no appointments this week', async () => {
@@ -33,7 +33,9 @@ describe('AppointmentsPage', () => {
     const { container } = renderWithAuth(<AppointmentsPage />);
 
     await waitForElementToBeRemoved(() => screen.queryByText('Loading appointments…'));
-    expect(container.querySelectorAll('.cursor-pointer')).toHaveLength(0);
+    // Appointment and group blocks are the only elements in the grid carrying a `title`
+    // tooltip, so this is tied to appointment data rendering rather than to styling classes.
+    expect(container.querySelectorAll('[title]')).toHaveLength(0);
   });
 
   it('shows the backend error message when the fetch fails', async () => {

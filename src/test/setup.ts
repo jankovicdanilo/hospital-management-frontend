@@ -5,6 +5,7 @@ import '../i18n';
 
 afterEach(() => {
   cleanup();
+  sessionStorage.clear();
 });
 
 class ResizeObserverStub implements ResizeObserver {

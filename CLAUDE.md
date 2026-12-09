@@ -97,3 +97,9 @@ or "example" file is the source of truth.
 - When asked to use GitHub MCP tools specifically, use them — don't
   fall back to git CLI or gh CLI silently. If MCP tools aren't
   available/fail, say so explicitly instead of substituting local git.
+
+## Tests
+- Every feature or fix includes tests in the same change.
+- Before finishing, run `npm run lint`, `npm test` and `npm run build`
+  (the same checks as CI) and fix any failure. Do not finish with failing checks.
+- Tests must not use the network or a real backend.

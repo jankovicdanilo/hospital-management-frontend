@@ -8,12 +8,12 @@ import * as patientApi from '../api/patient';
 vi.mock('../api/patient');
 
 describe('PatientsPage', () => {
-  it('shows a loading state while patients are being fetched', () => {
+  it('shows a loading state while patients are being fetched', async () => {
     vi.mocked(patientApi.getPatients).mockReturnValue(new Promise(() => {}));
 
     renderWithAuth(<PatientsPage />);
 
-    expect(screen.getByText('Loading…')).toBeInTheDocument();
+    expect(await screen.findByText('Loading…')).toBeInTheDocument();
   });
 
   it('shows an empty state when there are no patients', async () => {

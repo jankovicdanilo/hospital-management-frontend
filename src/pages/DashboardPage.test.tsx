@@ -12,14 +12,14 @@ vi.mock('../api/doctor');
 vi.mock('../api/procedure');
 
 describe('DashboardPage', () => {
-  it('shows a placeholder for every stat while counts are loading', () => {
+  it('shows a placeholder for every stat while counts are loading', async () => {
     vi.mocked(patientApi.getPatients).mockReturnValue(new Promise(() => {}));
     vi.mocked(doctorApi.getDoctors).mockReturnValue(new Promise(() => {}));
     vi.mocked(procedureApi.getProcedures).mockReturnValue(new Promise(() => {}));
 
     renderWithAuth(<DashboardPage />);
 
-    expect(screen.getAllByText('—')).toHaveLength(3);
+    expect(await screen.findAllByText('—')).toHaveLength(3);
   });
 
   it('shows a zero count (the closest thing to an empty state) once loaded with nothing to count', async () => {

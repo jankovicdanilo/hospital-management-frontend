@@ -37,12 +37,12 @@ function mockAllSections(overrides: Partial<Record<'load' | 'revenue' | 'timelin
 }
 
 describe('StatisticsPage', () => {
-  it('shows a loading state in every section while all four endpoints are in flight', () => {
+  it('shows a loading state in every section while all four endpoints are in flight', async () => {
     mockAllSections();
 
     renderWithAuth(<StatisticsPage />, { route: '/statistics' });
 
-    expect(screen.getAllByText('Loading…')).toHaveLength(5);
+    expect(await screen.findAllByText('Loading…')).toHaveLength(5);
   });
 
   it('shows an empty-range message in every section when there is no data', async () => {
