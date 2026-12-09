@@ -6,12 +6,14 @@ import type {
   PatientStatisticsDto,
   ProcedureProfitabilityDto,
 } from '../types/statistics';
-import { throwApiError, authHeaders } from './apiErrors';
+import { throwApiError, authHeaders, requireBaseUrl } from './apiErrors';
 
-const STATISTICS_BASE_URL = import.meta.env.VITE_STATISTICS_SERVICE_URL as string;
+function baseUrl(): string {
+  return requireBaseUrl(import.meta.env.VITE_STATISTICS_SERVICE_URL, 'VITE_STATISTICS_SERVICE_URL');
+}
 
 export async function getDoctorsLoad(from: string, to: string, token: string): Promise<DoctorLoadDto[]> {
-  const response = await fetch(`${STATISTICS_BASE_URL}/api/statistics/doctors/load?from=${from}&to=${to}`, {
+  const response = await fetch(`${baseUrl()}/api/statistics/doctors/load?from=${from}&to=${to}`, {
     headers: authHeaders(token),
   });
 
@@ -23,7 +25,7 @@ export async function getDoctorsLoad(from: string, to: string, token: string): P
 }
 
 export async function getDoctorsRevenue(from: string, to: string, token: string): Promise<DoctorRevenueDto[]> {
-  const response = await fetch(`${STATISTICS_BASE_URL}/api/statistics/doctors/revenue?from=${from}&to=${to}`, {
+  const response = await fetch(`${baseUrl()}/api/statistics/doctors/revenue?from=${from}&to=${to}`, {
     headers: authHeaders(token),
   });
 
@@ -40,7 +42,7 @@ export async function getProceduresProfitability(
   token: string,
 ): Promise<ProcedureProfitabilityDto[]> {
   const response = await fetch(
-    `${STATISTICS_BASE_URL}/api/statistics/procedures/profitability?from=${from}&to=${to}`,
+    `${baseUrl()}/api/statistics/procedures/profitability?from=${from}&to=${to}`,
     { headers: authHeaders(token) },
   );
 
@@ -56,7 +58,7 @@ export async function getPatientStatistics(
   to: string,
   token: string,
 ): Promise<PatientStatisticsDto> {
-  const response = await fetch(`${STATISTICS_BASE_URL}/api/statistics/patients?from=${from}&to=${to}`, {
+  const response = await fetch(`${baseUrl()}/api/statistics/patients?from=${from}&to=${to}`, {
     headers: authHeaders(token),
   });
 
@@ -73,7 +75,7 @@ export async function getDoctorsLoadTimeline(
   token: string,
 ): Promise<DoctorLoadTimelineDto[]> {
   const response = await fetch(
-    `${STATISTICS_BASE_URL}/api/statistics/doctors/load/timeline?from=${from}&to=${to}`,
+    `${baseUrl()}/api/statistics/doctors/load/timeline?from=${from}&to=${to}`,
     { headers: authHeaders(token) },
   );
 
@@ -91,7 +93,7 @@ export async function getDoctorStatistics(
   token: string,
 ): Promise<DoctorStatisticsDto> {
   const response = await fetch(
-    `${STATISTICS_BASE_URL}/api/statistics/doctors/${doctorId}?from=${from}&to=${to}`,
+    `${baseUrl()}/api/statistics/doctors/${doctorId}?from=${from}&to=${to}`,
     { headers: authHeaders(token) },
   );
 

@@ -5,16 +5,21 @@ import type {
   DoctorScheduleUpdateRequestDto,
   DoctorScheduleUpdateResponseDto,
 } from '../types/doctorSchedule';
-import { throwApiError, authHeaders } from './apiErrors';
+import { throwApiError, authHeaders, requireBaseUrl } from './apiErrors';
 
-const QUERY_BASE_URL = import.meta.env.VITE_QUERY_SERVICE_SERVICE_URL as string;
-const COMMAND_BASE_URL = import.meta.env.VITE_COMMAND_SERVICE_SERVICE_URL as string;
+function queryBaseUrl(): string {
+  return requireBaseUrl(import.meta.env.VITE_QUERY_SERVICE_SERVICE_URL, 'VITE_QUERY_SERVICE_SERVICE_URL');
+}
+
+function commandBaseUrl(): string {
+  return requireBaseUrl(import.meta.env.VITE_COMMAND_SERVICE_SERVICE_URL, 'VITE_COMMAND_SERVICE_SERVICE_URL');
+}
 
 export async function getDoctorSchedulesByDoctor(
   doctorId: number,
   token: string,
 ): Promise<DoctorScheduleResponseDto[]> {
-  const response = await fetch(`${QUERY_BASE_URL}/api/doctorschedule/doctor/${doctorId}`, {
+  const response = await fetch(`${queryBaseUrl()}/api/doctorschedule/doctor/${doctorId}`, {
     headers: authHeaders(token),
   });
 
@@ -29,7 +34,7 @@ export async function createDoctorSchedule(
   data: DoctorScheduleCreateRequestDto,
   token: string,
 ): Promise<DoctorScheduleCreateResponseDto> {
-  const response = await fetch(`${COMMAND_BASE_URL}/api/doctorschedule`, {
+  const response = await fetch(`${commandBaseUrl()}/api/doctorschedule`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', ...authHeaders(token) },
     body: JSON.stringify(data),
@@ -46,7 +51,7 @@ export async function updateDoctorSchedule(
   data: DoctorScheduleUpdateRequestDto,
   token: string,
 ): Promise<DoctorScheduleUpdateResponseDto> {
-  const response = await fetch(`${COMMAND_BASE_URL}/api/doctorschedule`, {
+  const response = await fetch(`${commandBaseUrl()}/api/doctorschedule`, {
     method: 'PUT',
     headers: { 'Content-Type': 'application/json', ...authHeaders(token) },
     body: JSON.stringify(data),
@@ -60,7 +65,7 @@ export async function updateDoctorSchedule(
 }
 
 export async function deleteDoctorSchedule(id: number, token: string): Promise<void> {
-  const response = await fetch(`${COMMAND_BASE_URL}/api/doctorschedule/${id}`, {
+  const response = await fetch(`${commandBaseUrl()}/api/doctorschedule/${id}`, {
     method: 'DELETE',
     headers: authHeaders(token),
   });

@@ -4,6 +4,7 @@ import { useAuth } from '../context/AuthContext';
 import { getPatients } from '../api/patient';
 import { getDoctors } from '../api/doctor';
 import { getProcedures } from '../api/procedure';
+import { getErrorMessage } from '../api/apiErrors';
 import StatCard from '../components/StatCard';
 
 export default function DashboardPage() {
@@ -12,11 +13,20 @@ export default function DashboardPage() {
   const [patientCount, setPatientCount] = useState<number | null>(null);
   const [doctorCount, setDoctorCount] = useState<number | null>(null);
   const [procedureCount, setProcedureCount] = useState<number | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
 
   useEffect(() => {
-    void getPatients(1, 1, user!.token).then((data) => setPatientCount(data.totalCount));
-    void getDoctors(1, 1, user!.token).then((data) => setDoctorCount(data.totalCount));
-    void getProcedures(1, 1, user!.token).then((data) => setProcedureCount(data.totalCount));
+    setLoading(true);
+    setError('');
+    Promise.all([getPatients(1, 1, user!.token), getDoctors(1, 1, user!.token), getProcedures(1, 1, user!.token)])
+      .then(([patients, doctors, procedures]) => {
+        setPatientCount(patients.totalCount);
+        setDoctorCount(doctors.totalCount);
+        setProcedureCount(procedures.totalCount);
+      })
+      .catch((err: unknown) => setError(getErrorMessage(err)))
+      .finally(() => setLoading(false));
   }, [user]);
 
   return (
@@ -30,10 +40,16 @@ export default function DashboardPage() {
         </div>
       </div>
 
+      {error && (
+        <div className="mb-4 rounded-lg bg-red-50 border border-red-200 px-4 py-3 text-sm text-red-700">
+          {error}
+        </div>
+      )}
+
       <div className="grid grid-cols-2 gap-4 sm:grid-cols-3">
-        <StatCard label={t('stats.totalPatients')} value={patientCount ?? '—'} />
-        <StatCard label={t('stats.totalDoctors')} value={doctorCount ?? '—'} />
-        <StatCard label={t('stats.totalProcedures')} value={procedureCount ?? '—'} />
+        <StatCard label={t('stats.totalPatients')} value={loading ? '—' : patientCount ?? '—'} />
+        <StatCard label={t('stats.totalDoctors')} value={loading ? '—' : doctorCount ?? '—'} />
+        <StatCard label={t('stats.totalProcedures')} value={loading ? '—' : procedureCount ?? '—'} />
       </div>
     </div>
   );

@@ -12,8 +12,3 @@ export interface LoginRequest {
   username: string;
   password: string;
 }
-
-export interface LoginError {
-  message: string;
-  errorCode: string;
-}

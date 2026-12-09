@@ -11,9 +11,11 @@ import type {
   PatientSummaryResponseDto,
   TimeSlotDto,
 } from '../types/appointment';
-import { throwApiError, authHeaders } from './apiErrors';
+import { throwApiError, authHeaders, requireBaseUrl } from './apiErrors';
 
-const APPOINTMENT_BASE_URL = import.meta.env.VITE_APPOINTMENT_SERVICE_URL as string;
+function baseUrl(): string {
+  return requireBaseUrl(import.meta.env.VITE_APPOINTMENT_SERVICE_URL, 'VITE_APPOINTMENT_SERVICE_URL');
+}
 
 export async function getAppointmentsByWeek(
   startDate: string,
@@ -25,7 +27,7 @@ export async function getAppointmentsByWeek(
   const doctorParam = doctorId != null ? `&doctorId=${doctorId}` : '';
   const patientParam = patientId != null ? `&patientId=${patientId}` : '';
   const response = await fetch(
-    `${APPOINTMENT_BASE_URL}/api/appointment?startDate=${startDate}&endDate=${endDate}${doctorParam}${patientParam}&pageNumber=1&pageSize=100`,
+    `${baseUrl()}/api/appointment?startDate=${startDate}&endDate=${endDate}${doctorParam}${patientParam}&pageNumber=1&pageSize=100`,
     { headers: authHeaders(token) },
   );
 
@@ -43,7 +45,7 @@ export async function getAppointmentsByPatient(
   token: string,
 ): Promise<{ items: AppointmentListResponseDto[]; totalCount: number }> {
   const response = await fetch(
-    `${APPOINTMENT_BASE_URL}/api/appointment?patientId=${patientId}&pageNumber=${pageNumber}&pageSize=${pageSize}`,
+    `${baseUrl()}/api/appointment?patientId=${patientId}&pageNumber=${pageNumber}&pageSize=${pageSize}`,
     { headers: authHeaders(token) },
   );
 
@@ -60,7 +62,7 @@ export async function getPatientSummary(
   token: string,
 ): Promise<PatientSummaryResponseDto> {
   const response = await fetch(
-    `${APPOINTMENT_BASE_URL}/api/appointment/patient/${patientId}/summary?language=${language}`,
+    `${baseUrl()}/api/appointment/patient/${patientId}/summary?language=${language}`,
     { headers: authHeaders(token) },
   );
 
@@ -72,7 +74,7 @@ export async function getPatientSummary(
 }
 
 export async function getAppointmentById(id: number, token: string): Promise<AppointmentResponseDto> {
-  const response = await fetch(`${APPOINTMENT_BASE_URL}/api/appointment/${id}`, {
+  const response = await fetch(`${baseUrl()}/api/appointment/${id}`, {
     headers: authHeaders(token),
   });
 
@@ -89,7 +91,7 @@ export async function getFreeSlots(
   token: string,
 ): Promise<TimeSlotDto[]> {
   const response = await fetch(
-    `${APPOINTMENT_BASE_URL}/api/appointment/free-slots?doctorId=${doctorId}&date=${date}`,
+    `${baseUrl()}/api/appointment/free-slots?doctorId=${doctorId}&date=${date}`,
     { headers: authHeaders(token) },
   );
 
@@ -104,7 +106,7 @@ export async function createAppointment(
   data: AppointmentCreateRequestDto,
   token: string,
 ): Promise<AppointmentCreateResponseDto> {
-  const response = await fetch(`${APPOINTMENT_BASE_URL}/api/appointment`, {
+  const response = await fetch(`${baseUrl()}/api/appointment`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', ...authHeaders(token) },
     body: JSON.stringify(data),
@@ -121,7 +123,7 @@ export async function updateAppointment(
   data: AppointmentUpdateRequestDto,
   token: string,
 ): Promise<AppointmentUpdateResponseDto> {
-  const response = await fetch(`${APPOINTMENT_BASE_URL}/api/appointment`, {
+  const response = await fetch(`${baseUrl()}/api/appointment`, {
     method: 'PUT',
     headers: { 'Content-Type': 'application/json', ...authHeaders(token) },
     body: JSON.stringify(data),
@@ -135,7 +137,7 @@ export async function updateAppointment(
 }
 
 export async function deleteAppointment(id: number, token: string): Promise<void> {
-  const response = await fetch(`${APPOINTMENT_BASE_URL}/api/appointment/${id}`, {
+  const response = await fetch(`${baseUrl()}/api/appointment/${id}`, {
     method: 'DELETE',
     headers: authHeaders(token),
   });
@@ -149,7 +151,7 @@ export async function createAppointmentProcedure(
   data: AppointmentProcedureCreateRequestDto,
   token: string,
 ): Promise<AppointmentProcedureCreateResponseDto> {
-  const response = await fetch(`${APPOINTMENT_BASE_URL}/api/appointmentprocedure`, {
+  const response = await fetch(`${baseUrl()}/api/appointmentprocedure`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', ...authHeaders(token) },
     body: JSON.stringify(data),
@@ -166,7 +168,7 @@ export async function updateAppointmentStatus(
   data: AppointmentStatusUpdateDto,
   token: string,
 ): Promise<void> {
-  const response = await fetch(`${APPOINTMENT_BASE_URL}/api/appointment/status`, {
+  const response = await fetch(`${baseUrl()}/api/appointment/status`, {
     method: 'PATCH',
     headers: { 'Content-Type': 'application/json', ...authHeaders(token) },
     body: JSON.stringify(data),
