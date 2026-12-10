@@ -321,7 +321,7 @@ export default function UserFormPage() {
                 value={form.role}
                 onChange={(e) => handleRoleChange(e.target.value as Role)}
                 disabled={isSelf}
-                className={`w-full rounded-lg border px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-blue-500 disabled:opacity-60 disabled:cursor-not-allowed ${
+                className={`w-full rounded-lg border px-3 py-2 text-sm text-white outline-none focus:ring-2 focus:ring-blue-500 disabled:opacity-60 disabled:cursor-not-allowed ${
                   fieldErrors.role ? 'border-red-400 dark:border-red-600 bg-red-50 dark:bg-red-950/40' : 'border-gray-300 dark:border-gray-600'
                 }`}
               >
