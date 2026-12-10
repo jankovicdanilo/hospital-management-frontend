@@ -115,10 +115,10 @@ export default function DatePicker({
         onClick={toggleOpen}
         disabled={disabled}
         className={`flex w-full items-center justify-between rounded-lg border px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-blue-500 disabled:opacity-60 disabled:cursor-not-allowed ${
-          hasError ? 'border-red-400 bg-red-50' : 'border-gray-300 bg-white'
+          hasError ? 'border-red-400 dark:border-red-600 bg-red-50 dark:bg-red-950/40' : 'border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700'
         }`}
       >
-        <span className={value ? 'text-gray-800' : 'text-gray-400'}>
+        <span className={value ? 'text-gray-800 dark:text-gray-100' : 'text-gray-400 dark:text-gray-500'}>
           {value
             ? parseIso(value).toLocaleDateString('en-US', {
                 weekday: 'long',
@@ -128,27 +128,27 @@ export default function DatePicker({
               })
             : resolvedPlaceholder}
         </span>
-        <Calendar className="h-4 w-4 text-gray-400" />
+        <Calendar className="h-4 w-4 text-gray-400 dark:text-gray-500" />
       </button>
 
       {open && (
-        <div className="absolute z-20 mt-2 w-72 rounded-2xl border border-gray-100 bg-white p-4 shadow-md">
+        <div className="absolute z-20 mt-2 w-72 rounded-2xl border border-gray-100 dark:border-gray-700 bg-white dark:bg-gray-800 p-4 shadow-md">
           <div className="flex items-center justify-between mb-3">
             <button
               type="button"
               onClick={() => setViewMonth((prev) => new Date(prev.getFullYear(), prev.getMonth() - 1, 1))}
-              className="flex h-7 w-7 items-center justify-center rounded-lg border border-gray-300 text-gray-600 hover:bg-gray-50 transition-colors"
+              className="flex h-7 w-7 items-center justify-center rounded-lg border border-gray-300 dark:border-gray-600 text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors"
               aria-label={t('datePicker.previousMonth')}
             >
               <ChevronLeft className="h-4 w-4" />
             </button>
-            <span className="text-sm font-semibold text-gray-800">
+            <span className="text-sm font-semibold text-gray-800 dark:text-gray-100">
               {viewMonth.toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}
             </span>
             <button
               type="button"
               onClick={() => setViewMonth((prev) => new Date(prev.getFullYear(), prev.getMonth() + 1, 1))}
-              className="flex h-7 w-7 items-center justify-center rounded-lg border border-gray-300 text-gray-600 hover:bg-gray-50 transition-colors"
+              className="flex h-7 w-7 items-center justify-center rounded-lg border border-gray-300 dark:border-gray-600 text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors"
               aria-label={t('datePicker.nextMonth')}
             >
               <ChevronRight className="h-4 w-4" />
@@ -157,7 +157,7 @@ export default function DatePicker({
 
           <div className="grid grid-cols-7 gap-1 mb-1">
             {WEEKDAY_LABEL_KEYS.map((key) => (
-              <div key={key} className="text-center text-[11px] font-medium uppercase text-gray-400">
+              <div key={key} className="text-center text-[11px] font-medium uppercase text-gray-400 dark:text-gray-500">
                 {t(`daysShort.${key}`)}
               </div>
             ))}
@@ -174,11 +174,11 @@ export default function DatePicker({
               if (isSelected) {
                 cls += 'bg-blue-600 text-white font-semibold';
               } else if (isDisabled) {
-                cls += 'text-gray-300 cursor-not-allowed';
+                cls += 'text-gray-300 dark:text-gray-600 cursor-not-allowed';
               } else if (isToday) {
-                cls += 'border border-blue-300 text-blue-700 hover:bg-blue-50';
+                cls += 'border border-blue-300 dark:border-blue-700 text-blue-700 dark:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/40';
               } else {
-                cls += 'text-gray-700 hover:bg-gray-50';
+                cls += 'text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700';
               }
 
               return (

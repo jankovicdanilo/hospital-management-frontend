@@ -64,7 +64,6 @@
   },
   "nav": {
     "appName": "Upravljanje bolnicom",
-    "dashboard": "Kontrolna tabla",
     "patients": "Pacijenti",
     "doctors": "Ljekari",
     "procedures": "Procedure",
@@ -73,7 +72,8 @@
     "users": "Korisnici",
     "logout": "Odjava",
     "footer": "© {{year}} Danilo Janković i Aleksej Kudrjavcev",
-    "language": "Jezik"
+    "language": "Jezik",
+    "toggleTheme": "Promijeni temu"
   },
   "login": {
     "signIn": "Prijava",
@@ -84,9 +84,17 @@
     "signingIn": "Prijavljivanje…"
   },
   "dashboard": {
-    "welcomeBack": "Dobrodošli nazad,",
-    "email": "Email:",
-    "role": "Uloga:"
+    "carousel": {
+      "slide1Title": "Kvalitetna njega, na jednom mjestu",
+      "slide1Subtitle": "Upravljajte kartonima pacijenata, terminima i istorijom liječenja na jednom mjestu.",
+      "slide2Title": "Vaš tim, organizovano",
+      "slide2Subtitle": "Održite ljekare, osoblje i uloge usklađenim u svim odjeljenjima.",
+      "slide3Title": "Uvid na jednom mjestu",
+      "slide3Subtitle": "Pratite termine, procedure i učinak uz statistiku u realnom vremenu.",
+      "previous": "Prethodni slajd",
+      "next": "Sljedeći slajd",
+      "goToSlide": "Idi na slajd {{number}}"
+    }
   },
   "stats": {
     "totalPatients": "Ukupno pacijenata",

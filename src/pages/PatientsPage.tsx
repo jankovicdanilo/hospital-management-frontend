@@ -78,8 +78,8 @@ export default function PatientsPage() {
     <div className="mx-auto max-w-5xl px-6 py-10">
       <div className="flex items-center justify-between mb-6">
         <div>
-          <h1 className="text-2xl font-semibold text-gray-800">{t('patients.title')}</h1>
-          <p className="text-sm text-gray-500 mt-1">{t('patients.subtitle')}</p>
+          <h1 className="text-2xl font-semibold text-gray-800 dark:text-gray-100">{t('patients.title')}</h1>
+          <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">{t('patients.subtitle')}</p>
         </div>
         <Link
           to="/patients/new"
@@ -90,7 +90,7 @@ export default function PatientsPage() {
       </div>
 
       {error && (
-        <div className="mb-4 rounded-lg bg-red-50 border border-red-200 px-4 py-3 text-sm text-red-700">
+        <div className="mb-4 rounded-lg bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-700 px-4 py-3 text-sm text-red-700 dark:text-red-300">
           {error}
         </div>
       )}
@@ -112,13 +112,13 @@ export default function PatientsPage() {
       </div>
 
       <div className="relative mb-4 max-w-sm">
-        <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" />
+        <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400 dark:text-gray-500" />
         <input
           type="text"
           value={searchInput}
           onChange={(e) => setSearchInput(e.target.value)}
           placeholder={t('patients.searchPlaceholder')}
-          className="w-full rounded-lg border border-gray-300 bg-white pl-9 pr-3 py-2 text-sm text-gray-700 outline-none focus:ring-2 focus:ring-blue-500"
+          className="w-full rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 pl-9 pr-3 py-2 text-sm text-gray-700 dark:text-gray-300 outline-none focus:ring-2 focus:ring-blue-500"
         />
       </div>
 
@@ -129,7 +129,7 @@ export default function PatientsPage() {
               render: (p) => (
                 <div className="flex items-center gap-3">
                   <Avatar name={`${p.name} ${p.lastName}`} />
-                  <span className="font-medium text-gray-800">
+                  <span className="font-medium text-gray-800 dark:text-gray-100">
                     {p.name} {p.lastName}
                   </span>
                 </div>
@@ -146,14 +146,14 @@ export default function PatientsPage() {
           actions={(p) => (
               <>
                 {canViewHistory && (
-                  <Link to={`/patients/${p.id}/history`} className="rounded-lg border border-gray-300 px-3 py-1.5 text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors">
+                  <Link to={`/patients/${p.id}/history`} className="rounded-lg border border-gray-300 dark:border-gray-600 px-3 py-1.5 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">
                     {t('patients.history')}
                   </Link>
                 )}
-                <Link to={`/patients/${p.id}/edit`} className="rounded-lg border border-gray-300 px-3 py-1.5 text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors">
+                <Link to={`/patients/${p.id}/edit`} className="rounded-lg border border-gray-300 dark:border-gray-600 px-3 py-1.5 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">
                   {t('common.edit')}
                 </Link>
-                <button type="button" onClick={() => setPendingDelete(p)} className="rounded-lg border border-red-200 px-3 py-1.5 text-sm font-medium text-red-600 hover:bg-red-50 transition-colors">
+                <button type="button" onClick={() => setPendingDelete(p)} className="rounded-lg border border-red-200 dark:border-red-800 px-3 py-1.5 text-sm font-medium text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/40 transition-colors">
                   {t('common.delete')}
                 </button>
               </>
@@ -168,13 +168,13 @@ export default function PatientsPage() {
 
       {pendingDelete && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 px-4">
-          <div className="bg-white rounded-2xl shadow-md p-6 w-full max-w-sm">
-            <h2 className="text-lg font-semibold text-gray-800 mb-2">{t('patients.deleteTitle')}</h2>
-            <p className="text-sm text-gray-600 mb-6">
+          <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-md p-6 w-full max-w-sm">
+            <h2 className="text-lg font-semibold text-gray-800 dark:text-gray-100 mb-2">{t('patients.deleteTitle')}</h2>
+            <p className="text-sm text-gray-600 dark:text-gray-300 mb-6">
               <Trans
                 i18nKey="patients.deleteBody"
                 values={{ name: `${pendingDelete.name} ${pendingDelete.lastName}` }}
-                components={{ bold: <span className="font-medium text-gray-800" /> }}
+                components={{ bold: <span className="font-medium text-gray-800 dark:text-gray-100" /> }}
               />
             </p>
             <div className="flex justify-end gap-3">
@@ -182,7 +182,7 @@ export default function PatientsPage() {
                 type="button"
                 onClick={() => setPendingDelete(null)}
                 disabled={deleting}
-                className="rounded-lg border border-gray-300 px-4 py-2 text-sm font-semibold text-gray-700 hover:bg-gray-50 disabled:opacity-60 disabled:cursor-not-allowed transition-colors"
+                className="rounded-lg border border-gray-300 dark:border-gray-600 px-4 py-2 text-sm font-semibold text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 disabled:opacity-60 disabled:cursor-not-allowed transition-colors"
               >
                 {t('common.cancel')}
               </button>

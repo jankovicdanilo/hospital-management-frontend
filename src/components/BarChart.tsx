@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import * as d3 from 'd3';
+import { useTheme } from '../context/ThemeContext';
 
 export interface BarChartProps<T> {
   data: T[];
@@ -56,6 +57,10 @@ export default function BarChart<T>({
   const [width, setWidth] = useState(0);
   const [tooltip, setTooltip] = useState<TooltipState | null>(null);
   const [hoveredId, setHoveredId] = useState<string | null>(null);
+  const { theme } = useTheme();
+  const axisStroke = theme === 'dark' ? '#4b5563' : '#e5e7eb';
+  const axisText = theme === 'dark' ? '#9ca3af' : '#6b7280';
+  const labelText = theme === 'dark' ? '#d1d5db' : '#374151';
 
   useEffect(() => {
     const el = containerRef.current;
@@ -108,12 +113,12 @@ export default function BarChart<T>({
     g.append('g')
       .attr('transform', `translate(0,${rowsHeight})`)
       .call(d3.axisBottom(x).ticks(4).tickFormat((v) => formatValue(Number(v))))
-      .call((sel) => sel.select('.domain').attr('stroke', '#e5e7eb'))
+      .call((sel) => sel.select('.domain').attr('stroke', axisStroke))
       .selectAll('text')
       .attr('font-size', '11px')
-      .attr('fill', '#6b7280');
+      .attr('fill', axisText);
 
-    g.selectAll('.tick line').attr('stroke', '#e5e7eb');
+    g.selectAll('.tick line').attr('stroke', axisStroke);
 
     const isHovered = (d: T) => onBarClick !== undefined && hoveredId === String(getId(d));
 
@@ -126,7 +131,7 @@ export default function BarChart<T>({
       .attr('dy', '0.32em')
       .attr('text-anchor', 'end')
       .attr('font-size', '12px')
-      .attr('fill', (d) => (isHovered(d) ? barColor : '#374151'))
+      .attr('fill', (d) => (isHovered(d) ? barColor : labelText))
       .attr('font-weight', (d) => (isHovered(d) ? 600 : 400))
       .text((d) => (context ? truncateToWidth(context, getLabel(d), MARGIN.left - 16) : getLabel(d)));
 
@@ -169,14 +174,14 @@ export default function BarChart<T>({
         setHoveredId(null);
       })
       .on('click', (_event, d) => onBarClick?.(d));
-  }, [data, width, formatValue, getTooltipDetail, barColor, onBarClick, hoveredId, getId, getLabel, getValue]);
+  }, [data, width, formatValue, getTooltipDetail, barColor, onBarClick, hoveredId, getId, getLabel, getValue, axisStroke, axisText, labelText]);
 
   return (
     <div ref={containerRef} className="relative w-full" style={{ height: chartHeight }}>
       <svg ref={svgRef} width="100%" height={chartHeight} />
       {tooltip && (
         <div
-          className="pointer-events-none absolute z-10 max-w-xs rounded-lg bg-gray-800 px-3 py-2 text-xs text-white shadow-md"
+          className="pointer-events-none absolute z-10 max-w-xs rounded-lg bg-gray-800 dark:bg-gray-700 px-3 py-2 text-xs text-white shadow-md"
           style={{ left: tooltip.x + 12, top: tooltip.y - 12 }}
         >
           <p className="font-semibold">{tooltip.label}</p>

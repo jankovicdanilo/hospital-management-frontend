@@ -145,72 +145,72 @@ export default function PatientDetailPage() {
       </div>
 
       {error && (
-        <div className="mb-4 rounded-lg bg-red-50 border border-red-200 px-4 py-3 text-sm text-red-700">
+        <div className="mb-4 rounded-lg bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-700 px-4 py-3 text-sm text-red-700 dark:text-red-300">
           {error}
         </div>
       )}
 
       {patientLoading ? (
-        <div className="rounded-2xl bg-white shadow-md p-12 text-center text-sm text-gray-500">
+        <div className="rounded-2xl bg-white dark:bg-gray-800 shadow-md p-12 text-center text-sm text-gray-500 dark:text-gray-400">
           {t('patientDetail.loading')}
         </div>
       ) : !patient ? null : (
         <>
-          <div className="rounded-2xl bg-white shadow-md p-8 mb-6">
+          <div className="rounded-2xl bg-white dark:bg-gray-800 shadow-md p-8 mb-6">
             <div className="flex items-start justify-between gap-4">
-              <h1 className="text-2xl font-semibold text-gray-800">
+              <h1 className="text-2xl font-semibold text-gray-800 dark:text-gray-100">
                 {patient.name} {patient.lastName}
               </h1>
 
               <div className="flex items-center gap-2 shrink-0">
-                {summaryLoading && <Loader2 className="h-4 w-4 animate-spin text-gray-400" />}
+                {summaryLoading && <Loader2 className="h-4 w-4 animate-spin text-gray-400 dark:text-gray-500" />}
                 <button
                   type="button"
                   onClick={handleLoadSummary}
                   disabled={summaryLoading}
-                  className="rounded-lg border border-gray-300 px-3 py-1.5 text-sm font-medium text-gray-700 hover:bg-gray-50 disabled:opacity-60 disabled:cursor-not-allowed transition-colors"
+                  className="rounded-lg border border-gray-300 dark:border-gray-600 px-3 py-1.5 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 disabled:opacity-60 disabled:cursor-not-allowed transition-colors"
                 >
                   {summaryLoading ? t('patientDetail.generating') : t('patientDetail.summary')}
                 </button>
               </div>
             </div>
 
-            <div className="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-4 border-t border-gray-100 pt-6">
+            <div className="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-4 border-t border-gray-100 dark:border-gray-700 pt-6">
               <div>
-                <p className="text-xs font-medium uppercase tracking-wide text-gray-500">{t('common.email')}</p>
-                <p className="mt-1 text-sm font-medium text-gray-800">{patient.email}</p>
+                <p className="text-xs font-medium uppercase tracking-wide text-gray-500 dark:text-gray-400">{t('common.email')}</p>
+                <p className="mt-1 text-sm font-medium text-gray-800 dark:text-gray-100">{patient.email}</p>
               </div>
               <div>
-                <p className="text-xs font-medium uppercase tracking-wide text-gray-500">{t('common.phone')}</p>
-                <p className="mt-1 text-sm font-medium text-gray-800">{patient.phone ?? '—'}</p>
+                <p className="text-xs font-medium uppercase tracking-wide text-gray-500 dark:text-gray-400">{t('common.phone')}</p>
+                <p className="mt-1 text-sm font-medium text-gray-800 dark:text-gray-100">{patient.phone ?? '—'}</p>
               </div>
               <div>
-                <p className="text-xs font-medium uppercase tracking-wide text-gray-500">{t('common.dateOfBirth')}</p>
-                <p className="mt-1 text-sm font-medium text-gray-800">{formatDateOnly(patient.dateOfBirth)}</p>
+                <p className="text-xs font-medium uppercase tracking-wide text-gray-500 dark:text-gray-400">{t('common.dateOfBirth')}</p>
+                <p className="mt-1 text-sm font-medium text-gray-800 dark:text-gray-100">{formatDateOnly(patient.dateOfBirth)}</p>
               </div>
             </div>
           </div>
 
           {summary && (
-            <div className="rounded-2xl bg-white shadow-md p-8 mb-6">
-              <h2 className="text-lg font-semibold text-gray-800 mb-3">{t('patientDetail.summary')}</h2>
-              <p className="text-sm text-gray-700 whitespace-pre-line">{summary.summary}</p>
+            <div className="rounded-2xl bg-white dark:bg-gray-800 shadow-md p-8 mb-6">
+              <h2 className="text-lg font-semibold text-gray-800 dark:text-gray-100 mb-3">{t('patientDetail.summary')}</h2>
+              <p className="text-sm text-gray-700 dark:text-gray-300 whitespace-pre-line">{summary.summary}</p>
             </div>
           )}
 
           {summaryError && (
-            <div className="mb-6 rounded-lg bg-red-50 border border-red-200 px-4 py-3 text-sm text-red-700">
+            <div className="mb-6 rounded-lg bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-700 px-4 py-3 text-sm text-red-700 dark:text-red-300">
               {summaryError}
             </div>
           )}
 
           <div className="mb-4 flex items-end justify-between gap-4">
             <div>
-              <h2 className="text-lg font-semibold text-gray-800">{t('patientDetail.appointmentHistory')}</h2>
-              <p className="text-sm text-gray-500 mt-1">{t('patientDetail.appointmentHistorySubtitle')}</p>
+              <h2 className="text-lg font-semibold text-gray-800 dark:text-gray-100">{t('patientDetail.appointmentHistory')}</h2>
+              <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">{t('patientDetail.appointmentHistorySubtitle')}</p>
             </div>
             <div className="flex items-center gap-2">
-              <label htmlFor="historyStatusFilter" className="text-sm font-medium text-gray-600">
+              <label htmlFor="historyStatusFilter" className="text-sm font-medium text-gray-600 dark:text-gray-300">
                 {t('common.status')}
               </label>
               <MultiSelectDropdown
@@ -224,7 +224,7 @@ export default function PatientDetailPage() {
           </div>
 
           {appointmentsError ? (
-            <div className="rounded-lg bg-red-50 border border-red-200 px-4 py-3 text-sm text-red-700">
+            <div className="rounded-lg bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-700 px-4 py-3 text-sm text-red-700 dark:text-red-300">
               {appointmentsError}
             </div>
           ) : (

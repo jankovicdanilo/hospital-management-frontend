@@ -122,13 +122,13 @@ export default function AppointmentDetailPage() {
       </div>
 
       {error && (
-        <div className="mb-4 rounded-lg bg-red-50 border border-red-200 px-4 py-3 text-sm text-red-700">
+        <div className="mb-4 rounded-lg bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-700 px-4 py-3 text-sm text-red-700 dark:text-red-300">
           {error}
         </div>
       )}
 
       {procedureFailures.length > 0 && (
-        <div className="mb-4 rounded-lg bg-amber-50 border border-amber-200 px-4 py-3 text-sm text-amber-800">
+        <div className="mb-4 rounded-lg bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-700 px-4 py-3 text-sm text-amber-800 dark:text-amber-300">
           <div className="flex items-start justify-between gap-3">
             <div>
               <p className="font-semibold">
@@ -141,13 +141,13 @@ export default function AppointmentDetailPage() {
                   </li>
                 ))}
               </ul>
-              <p className="mt-2 text-amber-700">{t('appointmentDetail.retryHint')}</p>
+              <p className="mt-2 text-amber-700 dark:text-amber-400">{t('appointmentDetail.retryHint')}</p>
             </div>
             <button
               type="button"
               onClick={() => setProcedureFailures([])}
               aria-label={t('common.dismiss')}
-              className="text-amber-500 hover:text-amber-700 transition-colors"
+              className="text-amber-500 dark:text-amber-400 hover:text-amber-700 dark:hover:text-amber-300 transition-colors"
             >
               ✕
             </button>
@@ -156,16 +156,16 @@ export default function AppointmentDetailPage() {
       )}
 
       {loading ? (
-        <div className="rounded-2xl bg-white shadow-md p-12 text-center text-sm text-gray-500">
+        <div className="rounded-2xl bg-white dark:bg-gray-800 shadow-md p-12 text-center text-sm text-gray-500 dark:text-gray-400">
           {t('appointmentDetail.loading')}
         </div>
       ) : !appointment ? null : (
         <>
-          <div className="rounded-2xl bg-white shadow-md p-8 mb-6">
+          <div className="rounded-2xl bg-white dark:bg-gray-800 shadow-md p-8 mb-6">
             <div className="flex items-start justify-between gap-4">
               <div>
                 <div className="flex items-center gap-3">
-                  <h1 className="text-2xl font-semibold text-gray-800">
+                  <h1 className="text-2xl font-semibold text-gray-800 dark:text-gray-100">
                     {new Date(appointment.dateTime).toLocaleString('en-US', {
                       weekday: 'short',
                       month: 'short',
@@ -181,7 +181,7 @@ export default function AppointmentDetailPage() {
                     {translateStatus(t, appointment.status)}
                   </Badge>
                 </div>
-                <p className="text-sm text-gray-500 mt-1">
+                <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">
                   {t('appointmentDetail.durationLabel', { duration: durationLabel })}
                 </p>
               </div>
@@ -194,7 +194,7 @@ export default function AppointmentDetailPage() {
                       onChange={(e) => setInvoiceFormat(e.target.value as InvoiceFormat)}
                       disabled={downloadingInvoice}
                       aria-label={t('appointmentDetail.invoiceFormatLabel')}
-                      className="rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-700 outline-none hover:bg-gray-50 focus:ring-2 focus:ring-blue-500 disabled:opacity-60 disabled:cursor-not-allowed transition-colors"
+                      className="rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 px-3 py-2 text-sm text-gray-700 dark:text-gray-300 outline-none hover:bg-gray-50 dark:hover:bg-gray-600 focus:ring-2 focus:ring-blue-500 disabled:opacity-60 disabled:cursor-not-allowed transition-colors"
                     >
                       <option value="pdf">PDF</option>
                       <option value="docx">DOCX</option>
@@ -214,7 +214,7 @@ export default function AppointmentDetailPage() {
                   <Link
                     to={`/appointments/${appointment.id}/edit`}
                     state={backState}
-                    className="rounded-lg border border-gray-300 px-4 py-2 text-sm font-semibold text-gray-700 hover:bg-gray-50 transition-colors"
+                    className="rounded-lg border border-gray-300 dark:border-gray-600 px-4 py-2 text-sm font-semibold text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors"
                   >
                     {t('common.edit')}
                   </Link>
@@ -222,88 +222,88 @@ export default function AppointmentDetailPage() {
                 <button
                   type="button"
                   onClick={() => setConfirmingDelete(true)}
-                  className="rounded-lg border border-red-200 px-4 py-2 text-sm font-semibold text-red-600 hover:bg-red-50 transition-colors"
+                  className="rounded-lg border border-red-200 dark:border-red-800 px-4 py-2 text-sm font-semibold text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/40 transition-colors"
                 >
                   {t('common.delete')}
                 </button>
               </div>
             </div>
 
-            <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-6 border-t border-gray-100 pt-6">
+            <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-6 border-t border-gray-100 dark:border-gray-700 pt-6">
               <div>
-                <p className="text-xs font-medium uppercase tracking-wide text-gray-500 mb-2">{t('common.doctor')}</p>
+                <p className="text-xs font-medium uppercase tracking-wide text-gray-500 dark:text-gray-400 mb-2">{t('common.doctor')}</p>
                 <div className="flex items-center gap-3">
                   <Avatar name={doctorName} />
                   <div>
-                    <p className="text-sm font-medium text-gray-800">{doctorName}</p>
+                    <p className="text-sm font-medium text-gray-800 dark:text-gray-100">{doctorName}</p>
                     {appointment.doctor?.specialization && (
-                      <p className="text-xs text-gray-500">{appointment.doctor.specialization}</p>
+                      <p className="text-xs text-gray-500 dark:text-gray-400">{appointment.doctor.specialization}</p>
                     )}
                   </div>
                 </div>
               </div>
               <div>
-                <p className="text-xs font-medium uppercase tracking-wide text-gray-500 mb-2">{t('common.patient')}</p>
+                <p className="text-xs font-medium uppercase tracking-wide text-gray-500 dark:text-gray-400 mb-2">{t('common.patient')}</p>
                 <div className="flex items-center gap-3">
                   <Avatar name={patientName} />
                   <div>
-                    <p className="text-sm font-medium text-gray-800">{patientName}</p>
+                    <p className="text-sm font-medium text-gray-800 dark:text-gray-100">{patientName}</p>
                     {appointment.patient?.email && (
-                      <p className="text-xs text-gray-500">{appointment.patient.email}</p>
+                      <p className="text-xs text-gray-500 dark:text-gray-400">{appointment.patient.email}</p>
                     )}
                   </div>
                 </div>
               </div>
             </div>
 
-            <div className="mt-6 border-t border-gray-100 pt-6">
-              <p className="text-xs font-medium uppercase tracking-wide text-gray-500">{t('common.notes')}</p>
-              <p className="mt-1 text-sm text-gray-800 whitespace-pre-wrap">
-                {appointment.notes || <span className="text-gray-400">{t('appointmentDetail.noNotes')}</span>}
+            <div className="mt-6 border-t border-gray-100 dark:border-gray-700 pt-6">
+              <p className="text-xs font-medium uppercase tracking-wide text-gray-500 dark:text-gray-400">{t('common.notes')}</p>
+              <p className="mt-1 text-sm text-gray-800 dark:text-gray-100 whitespace-pre-wrap">
+                {appointment.notes || <span className="text-gray-400 dark:text-gray-500">{t('appointmentDetail.noNotes')}</span>}
               </p>
             </div>
           </div>
 
-          <div className="rounded-2xl bg-white shadow-md p-8 mb-6">
-            <h2 className="text-lg font-semibold text-gray-800 mb-4">{t('appointmentDetail.proceduresPerformed')}</h2>
+          <div className="rounded-2xl bg-white dark:bg-gray-800 shadow-md p-8 mb-6">
+            <h2 className="text-lg font-semibold text-gray-800 dark:text-gray-100 mb-4">{t('appointmentDetail.proceduresPerformed')}</h2>
             {appointment.procedures.length === 0 ? (
-              <p className="text-sm text-gray-400">{t('appointmentDetail.noProceduresRecorded')}</p>
+              <p className="text-sm text-gray-400 dark:text-gray-500">{t('appointmentDetail.noProceduresRecorded')}</p>
             ) : (
-              <div className="divide-y divide-gray-100">
+              <div className="divide-y divide-gray-100 dark:divide-gray-700">
                 {appointment.procedures.map((proc) => (
                   <div key={proc.procedureId} className="flex items-center justify-between py-3">
-                    <span className="text-sm font-medium text-gray-800">{proc.procedureName}</span>
-                    <span className="text-sm text-gray-600">{formatCurrency(proc.procedurePrice)}</span>
+                    <span className="text-sm font-medium text-gray-800 dark:text-gray-100">{proc.procedureName}</span>
+                    <span className="text-sm text-gray-600 dark:text-gray-300">{formatCurrency(proc.procedurePrice)}</span>
                   </div>
                 ))}
               </div>
             )}
-            <div className="mt-4 border-t border-gray-100 pt-4 flex items-center justify-between">
-              <span className="text-sm text-gray-500">{t('appointmentDetail.discount')}</span>
-              <span className="text-sm text-gray-800">{formatCurrency(appointment.discount)}</span>
+            <div className="mt-4 border-t border-gray-100 dark:border-gray-700 pt-4 flex items-center justify-between">
+              <span className="text-sm text-gray-500 dark:text-gray-400">{t('appointmentDetail.discount')}</span>
+              <span className="text-sm text-gray-800 dark:text-gray-100">{formatCurrency(appointment.discount)}</span>
             </div>
             <div className="mt-1 flex items-center justify-between">
-              <span className="text-sm font-medium text-gray-700">{t('appointmentDetail.totalCost')}</span>
-              <span className="text-sm font-semibold text-gray-900">{formatCurrency(appointment.totalCost)}</span>
+              <span className="text-sm font-medium text-gray-700 dark:text-gray-300">{t('appointmentDetail.totalCost')}</span>
+              <span className="text-sm font-semibold text-gray-900 dark:text-gray-100">{formatCurrency(appointment.totalCost)}</span>
             </div>
           </div>
 
-          <div className="rounded-2xl bg-white shadow-md p-8">
-            <h2 className="text-lg font-semibold text-gray-800 mb-4">{t('appointmentDetail.treatment')}</h2>
+          <div className="rounded-2xl bg-white dark:bg-gray-800 shadow-md p-8">
+            <h2 className="text-lg font-semibold text-gray-800 dark:text-gray-100 mb-4">{t('appointmentDetail.treatment')}</h2>
             {appointment.treatment ? (
               <div>
-                <p className="text-sm text-gray-800 whitespace-pre-wrap">
+                <p className="text-sm text-gray-800 dark:text-gray-100 whitespace-pre-wrap">
                   {appointment.treatment.description}
                 </p>
                 {appointment.treatment.medication && (
-                  <p className="mt-2 text-sm text-gray-600">
-                    <span className="font-medium text-gray-700">{t('appointmentDetail.medication')} </span>
+                  <p className="mt-2 text-sm text-gray-600 dark:text-gray-300">
+                    <span className="font-medium text-gray-700 dark:text-gray-300">{t('appointmentDetail.medication')} </span>
                     {appointment.treatment.medication}
                   </p>
                 )}
               </div>
             ) : (
-              <p className="text-sm text-gray-400">{t('appointmentDetail.noTreatmentRecorded')}</p>
+              <p className="text-sm text-gray-400 dark:text-gray-500">{t('appointmentDetail.noTreatmentRecorded')}</p>
             )}
           </div>
         </>
@@ -311,9 +311,9 @@ export default function AppointmentDetailPage() {
 
       {confirmingDelete && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 px-4">
-          <div className="bg-white rounded-2xl shadow-md p-6 w-full max-w-sm">
-            <h2 className="text-lg font-semibold text-gray-800 mb-2">{t('appointmentDetail.deleteTitle')}</h2>
-            <p className="text-sm text-gray-600 mb-6">
+          <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-md p-6 w-full max-w-sm">
+            <h2 className="text-lg font-semibold text-gray-800 dark:text-gray-100 mb-2">{t('appointmentDetail.deleteTitle')}</h2>
+            <p className="text-sm text-gray-600 dark:text-gray-300 mb-6">
               {t('appointmentDetail.deleteBody')}
             </p>
             <div className="flex justify-end gap-3">
@@ -321,7 +321,7 @@ export default function AppointmentDetailPage() {
                 type="button"
                 onClick={() => setConfirmingDelete(false)}
                 disabled={deleting}
-                className="rounded-lg border border-gray-300 px-4 py-2 text-sm font-semibold text-gray-700 hover:bg-gray-50 disabled:opacity-60 disabled:cursor-not-allowed transition-colors"
+                className="rounded-lg border border-gray-300 dark:border-gray-600 px-4 py-2 text-sm font-semibold text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 disabled:opacity-60 disabled:cursor-not-allowed transition-colors"
               >
                 {t('common.cancel')}
               </button>

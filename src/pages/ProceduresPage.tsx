@@ -74,8 +74,8 @@ export default function ProceduresPage() {
     <div className="mx-auto max-w-5xl px-6 py-10">
       <div className="flex items-center justify-between mb-6">
         <div>
-          <h1 className="text-2xl font-semibold text-gray-800">{t('procedures.title')}</h1>
-          <p className="text-sm text-gray-500 mt-1">{t('procedures.subtitle')}</p>
+          <h1 className="text-2xl font-semibold text-gray-800 dark:text-gray-100">{t('procedures.title')}</h1>
+          <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">{t('procedures.subtitle')}</p>
         </div>
         {canManage && (
           <Link
@@ -88,7 +88,7 @@ export default function ProceduresPage() {
       </div>
 
       {error && (
-        <div className="mb-4 rounded-lg bg-red-50 border border-red-200 px-4 py-3 text-sm text-red-700">
+        <div className="mb-4 rounded-lg bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-700 px-4 py-3 text-sm text-red-700 dark:text-red-300">
           {error}
         </div>
       )}
@@ -129,10 +129,10 @@ export default function ProceduresPage() {
             canManage
               ? (p) => (
                   <>
-                    <Link to={`/procedures/${p.id}/edit`} className="rounded-lg border border-gray-300 px-3 py-1.5 text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors">
+                    <Link to={`/procedures/${p.id}/edit`} className="rounded-lg border border-gray-300 dark:border-gray-600 px-3 py-1.5 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">
                       {t('common.edit')}
                     </Link>
-                    <button type="button" onClick={() => setPendingDelete(p)} className="rounded-lg border border-red-200 px-3 py-1.5 text-sm font-medium text-red-600 hover:bg-red-50 transition-colors">
+                    <button type="button" onClick={() => setPendingDelete(p)} className="rounded-lg border border-red-200 dark:border-red-800 px-3 py-1.5 text-sm font-medium text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/40 transition-colors">
                       {t('common.delete')}
                     </button>
                   </>
@@ -149,13 +149,13 @@ export default function ProceduresPage() {
 
       {pendingDelete && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 px-4">
-          <div className="bg-white rounded-2xl shadow-md p-6 w-full max-w-sm">
-            <h2 className="text-lg font-semibold text-gray-800 mb-2">{t('procedures.deleteTitle')}</h2>
-            <p className="text-sm text-gray-600 mb-6">
+          <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-md p-6 w-full max-w-sm">
+            <h2 className="text-lg font-semibold text-gray-800 dark:text-gray-100 mb-2">{t('procedures.deleteTitle')}</h2>
+            <p className="text-sm text-gray-600 dark:text-gray-300 mb-6">
               <Trans
                 i18nKey="procedures.deleteBody"
                 values={{ name: pendingDelete.name }}
-                components={{ bold: <span className="font-medium text-gray-800" /> }}
+                components={{ bold: <span className="font-medium text-gray-800 dark:text-gray-100" /> }}
               />
             </p>
             <div className="flex justify-end gap-3">
@@ -163,7 +163,7 @@ export default function ProceduresPage() {
                 type="button"
                 onClick={() => setPendingDelete(null)}
                 disabled={deleting}
-                className="rounded-lg border border-gray-300 px-4 py-2 text-sm font-semibold text-gray-700 hover:bg-gray-50 disabled:opacity-60 disabled:cursor-not-allowed transition-colors"
+                className="rounded-lg border border-gray-300 dark:border-gray-600 px-4 py-2 text-sm font-semibold text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 disabled:opacity-60 disabled:cursor-not-allowed transition-colors"
               >
                 {t('common.cancel')}
               </button>
