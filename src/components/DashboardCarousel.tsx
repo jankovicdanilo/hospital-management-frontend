@@ -1,25 +1,25 @@
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { BarChart3, ChevronLeft, ChevronRight, HeartPulse, Users } from 'lucide-react';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
+import slide1 from '../assets/dashboard/slide1.jpg';
+import slide2 from '../assets/dashboard/slide2.jpg';
+import slide3 from '../assets/dashboard/slide3.jpg';
 
 const AUTO_ADVANCE_MS = 6000;
 
 const SLIDES = [
   {
-    gradient: 'from-blue-600 to-blue-800',
-    icon: HeartPulse,
+    image: slide1,
     titleKey: 'dashboard.carousel.slide1Title',
     subtitleKey: 'dashboard.carousel.slide1Subtitle',
   },
   {
-    gradient: 'from-indigo-600 to-indigo-800',
-    icon: Users,
+    image: slide2,
     titleKey: 'dashboard.carousel.slide2Title',
     subtitleKey: 'dashboard.carousel.slide2Subtitle',
   },
   {
-    gradient: 'from-sky-600 to-sky-800',
-    icon: BarChart3,
+    image: slide3,
     titleKey: 'dashboard.carousel.slide3Title',
     subtitleKey: 'dashboard.carousel.slide3Subtitle',
   },
@@ -68,21 +68,18 @@ export default function DashboardCarousel() {
         onScroll={handleScroll}
         className="flex h-[420px] sm:h-[520px] lg:h-[620px] snap-x snap-mandatory overflow-x-auto scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
-        {SLIDES.map((slide) => {
-          const Icon = slide.icon;
-          return (
-            <div
-              key={slide.titleKey}
-              className={`flex h-full w-full shrink-0 snap-center items-center justify-center gap-8 bg-gradient-to-br ${slide.gradient} px-8 sm:px-16`}
-            >
-              <Icon className="h-16 w-16 shrink-0 text-white/90 sm:h-24 sm:w-24" />
+        {SLIDES.map((slide) => (
+          <div key={slide.titleKey} className="relative h-full w-full shrink-0 snap-center overflow-hidden">
+            <img src={slide.image} alt={t(slide.titleKey)} className="absolute inset-0 h-full w-full object-cover" />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
+            <div className="relative flex h-full items-end px-8 pb-10 sm:items-center sm:px-16 sm:pb-0">
               <div className="max-w-xl">
                 <h2 className="text-2xl font-semibold text-white sm:text-4xl">{t(slide.titleKey)}</h2>
-                <p className="mt-2 text-base text-white/80 sm:text-lg">{t(slide.subtitleKey)}</p>
+                <p className="mt-2 text-base text-white/90 sm:text-lg">{t(slide.subtitleKey)}</p>
               </div>
             </div>
-          );
-        })}
+          </div>
+        ))}
       </div>
 
       <button
