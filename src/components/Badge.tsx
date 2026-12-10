@@ -3,11 +3,11 @@ import type { ReactNode } from 'react';
 export type BadgeColor = 'blue' | 'green' | 'amber' | 'red' | 'gray';
 
 const colorClasses: Record<BadgeColor, string> = {
-  blue: 'bg-blue-50 text-blue-700',
-  green: 'bg-green-50 text-green-700',
-  amber: 'bg-amber-50 text-amber-700',
-  red: 'bg-red-50 text-red-700',
-  gray: 'bg-gray-100 text-gray-600',
+  blue: 'bg-blue-50 text-blue-700 dark:bg-blue-950/50 dark:text-blue-300',
+  green: 'bg-green-50 text-green-700 dark:bg-green-950/50 dark:text-green-300',
+  amber: 'bg-amber-50 text-amber-700 dark:bg-amber-950/50 dark:text-amber-300',
+  red: 'bg-red-50 text-red-700 dark:bg-red-950/50 dark:text-red-300',
+  gray: 'bg-gray-100 text-gray-600 dark:bg-gray-700 dark:text-gray-300',
 };
 
 interface BadgeProps {

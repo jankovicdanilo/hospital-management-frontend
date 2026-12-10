@@ -534,26 +534,26 @@ export default function AppointmentFormPage() {
   return (
     <div className="mx-auto max-w-2xl px-6 py-10">
       <div className="mb-6">
-        <h1 className="text-2xl font-semibold text-gray-800">
+        <h1 className="text-2xl font-semibold text-gray-800 dark:text-gray-100">
           {isEdit ? t('appointmentForm.editTitle') : t('appointmentForm.newTitle')}
         </h1>
-        <p className="text-sm text-gray-500 mt-1">
+        <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">
           {isEdit ? t('appointmentForm.editSubtitle') : t('appointmentForm.newSubtitle')}
         </p>
       </div>
 
-      <div className="rounded-2xl bg-white shadow-md p-8">
+      <div className="rounded-2xl bg-white dark:bg-gray-800 shadow-md p-8">
         {fieldErrors.general && (
-          <div className="mb-4 rounded-lg bg-red-50 border border-red-200 px-4 py-3 text-sm text-red-700">
+          <div className="mb-4 rounded-lg bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-700 px-4 py-3 text-sm text-red-700 dark:text-red-300">
             {fieldErrors.general}
           </div>
         )}
 
         {loading ? (
-          <div className="py-12 text-center text-sm text-gray-500">{t('common.loading')}</div>
+          <div className="py-12 text-center text-sm text-gray-500 dark:text-gray-400">{t('common.loading')}</div>
         ) : notEditable ? (
           <div className="py-8 text-center">
-            <p className="text-sm text-gray-600 mb-4">
+            <p className="text-sm text-gray-600 dark:text-gray-300 mb-4">
               {t('appointmentForm.notEditable')}
             </p>
             <Link to="/appointments" state={backState} className="text-sm font-medium text-blue-600 hover:text-blue-700">
@@ -564,16 +564,16 @@ export default function AppointmentFormPage() {
           <form onSubmit={handleSubmit} noValidate>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1" htmlFor="doctorId">
+                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1" htmlFor="doctorId">
                   {t('common.doctor')}
                 </label>
                 {isDoctorRole ? (
                   <>
-                    <div className="w-full rounded-lg border border-gray-200 bg-gray-50 px-3 py-2 text-sm text-gray-500">
+                    <div className="w-full rounded-lg border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800/60 px-3 py-2 text-sm text-gray-500 dark:text-gray-400">
                       {t('appointmentForm.doctorFixedToYou')}
                     </div>
                     {fieldErrors.doctorId && (
-                      <p className="mt-1 text-xs text-red-600">{fieldErrors.doctorId}</p>
+                      <p className="mt-1 text-xs text-red-600 dark:text-red-400">{fieldErrors.doctorId}</p>
                     )}
                   </>
                 ) : (
@@ -593,14 +593,14 @@ export default function AppointmentFormPage() {
                       hasError={Boolean(fieldErrors.doctorId)}
                     />
                     {fieldErrors.doctorId && (
-                      <p className="mt-1 text-xs text-red-600">{fieldErrors.doctorId}</p>
+                      <p className="mt-1 text-xs text-red-600 dark:text-red-400">{fieldErrors.doctorId}</p>
                     )}
                   </>
                 )}
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1" htmlFor="date">
+                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1" htmlFor="date">
                   {t('common.date')}
                 </label>
                 <DatePicker
@@ -620,11 +620,11 @@ export default function AppointmentFormPage() {
                   }
                 />
                 {fieldErrors.date ? (
-                  <p className="mt-1 text-xs text-red-600">{fieldErrors.date}</p>
+                  <p className="mt-1 text-xs text-red-600 dark:text-red-400">{fieldErrors.date}</p>
                 ) : (
                   form.doctorId &&
                   !loadingSchedule && (
-                    <p className="mt-1 text-xs text-gray-500">
+                    <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">
                       {doctorSchedules.length > 0
                         ? t('appointmentForm.worksLabel', { days: workingDaysLabel })
                         : t('appointmentForm.noWeeklySchedule')}
@@ -635,7 +635,7 @@ export default function AppointmentFormPage() {
             </div>
 
             <div className="mb-4">
-              <label className="block text-sm font-medium text-gray-700 mb-1" htmlFor="patientId">
+              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1" htmlFor="patientId">
                 {t('common.patient')}
               </label>
               <SearchableSelect
@@ -655,21 +655,21 @@ export default function AppointmentFormPage() {
                 hasError={Boolean(fieldErrors.patientId)}
               />
               {fieldErrors.patientId && (
-                <p className="mt-1 text-xs text-red-600">{fieldErrors.patientId}</p>
+                <p className="mt-1 text-xs text-red-600 dark:text-red-400">{fieldErrors.patientId}</p>
               )}
             </div>
 
             <div className="mb-6">
-              <label className="block text-sm font-medium text-gray-700 mb-2">{t('appointmentForm.startTime')}</label>
+              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">{t('appointmentForm.startTime')}</label>
 
               {!form.doctorId || !form.date ? (
-                <p className="text-sm text-gray-400">{t('appointmentForm.selectDoctorAndDate')}</p>
+                <p className="text-sm text-gray-400 dark:text-gray-500">{t('appointmentForm.selectDoctorAndDate')}</p>
               ) : loadingSlots ? (
-                <p className="text-sm text-gray-500">{t('appointmentForm.loadingSlots')}</p>
+                <p className="text-sm text-gray-500 dark:text-gray-400">{t('appointmentForm.loadingSlots')}</p>
               ) : slotsError ? (
-                <p className="text-sm text-red-600">{slotsError}</p>
+                <p className="text-sm text-red-600 dark:text-red-400">{slotsError}</p>
               ) : freeSlots.length === 0 ? (
-                <p className="text-sm text-gray-400">
+                <p className="text-sm text-gray-400 dark:text-gray-500">
                   {t('appointmentForm.noFreeSlots')}
                 </p>
               ) : (
@@ -687,7 +687,7 @@ export default function AppointmentFormPage() {
                         className={`rounded-lg border px-3 py-1.5 text-sm font-medium transition-colors ${
                           isSelected
                             ? 'border-blue-600 bg-blue-600 text-white'
-                            : 'border-gray-300 text-gray-700 hover:bg-gray-50'
+                            : 'border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700'
                         }`}
                       >
                         {label}
@@ -696,11 +696,11 @@ export default function AppointmentFormPage() {
                   })}
                 </div>
               )}
-              {fieldErrors.slot && <p className="mt-2 text-xs text-red-600">{fieldErrors.slot}</p>}
+              {fieldErrors.slot && <p className="mt-2 text-xs text-red-600 dark:text-red-400">{fieldErrors.slot}</p>}
             </div>
 
             <div className="mb-6">
-              <label className="block text-sm font-medium text-gray-700 mb-2">{t('appointmentForm.duration')}</label>
+              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">{t('appointmentForm.duration')}</label>
               <div className="flex flex-wrap items-center gap-3">
                 <div className="flex items-center gap-1.5">
                   <input
@@ -712,11 +712,11 @@ export default function AppointmentFormPage() {
                     value={durationHours}
                     disabled={!selectedSlot}
                     onChange={(e) => setDurationHours(e.target.value)}
-                    className={`w-16 rounded-lg border px-2 py-2 text-center text-sm outline-none focus:ring-2 focus:ring-blue-500 disabled:opacity-60 disabled:cursor-not-allowed ${
-                      fieldErrors.duration ? 'border-red-400 bg-red-50' : 'border-gray-300'
+                    className={`w-16 rounded-lg border px-2 py-2 text-center text-sm outline-none focus:ring-2 focus:ring-blue-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 disabled:opacity-60 disabled:cursor-not-allowed ${
+                      fieldErrors.duration ? 'border-red-400 dark:border-red-600 bg-red-50 dark:bg-red-950/40' : 'border-gray-300 dark:border-gray-600'
                     }`}
                   />
-                  <label htmlFor="durationHours" className="text-sm text-gray-500">
+                  <label htmlFor="durationHours" className="text-sm text-gray-500 dark:text-gray-400">
                     {t('appointmentForm.hoursAbbrev')}
                   </label>
                 </div>
@@ -730,23 +730,23 @@ export default function AppointmentFormPage() {
                     value={durationMinutes}
                     disabled={!selectedSlot}
                     onChange={(e) => setDurationMinutes(e.target.value)}
-                    className={`w-16 rounded-lg border px-2 py-2 text-center text-sm outline-none focus:ring-2 focus:ring-blue-500 disabled:opacity-60 disabled:cursor-not-allowed ${
-                      fieldErrors.duration ? 'border-red-400 bg-red-50' : 'border-gray-300'
+                    className={`w-16 rounded-lg border px-2 py-2 text-center text-sm outline-none focus:ring-2 focus:ring-blue-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 disabled:opacity-60 disabled:cursor-not-allowed ${
+                      fieldErrors.duration ? 'border-red-400 dark:border-red-600 bg-red-50 dark:bg-red-950/40' : 'border-gray-300 dark:border-gray-600'
                     }`}
                   />
-                  <label htmlFor="durationMinutes" className="text-sm text-gray-500">
+                  <label htmlFor="durationMinutes" className="text-sm text-gray-500 dark:text-gray-400">
                     {t('appointmentForm.minutesAbbrev')}
                   </label>
                 </div>
                 {durationEndLabel && (
-                  <span className="text-sm text-gray-500">{t('appointmentForm.endsAt', { time: durationEndLabel })}</span>
+                  <span className="text-sm text-gray-500 dark:text-gray-400">{t('appointmentForm.endsAt', { time: durationEndLabel })}</span>
                 )}
               </div>
               {fieldErrors.duration ? (
-                <p className="mt-1 text-xs text-red-600">{fieldErrors.duration}</p>
+                <p className="mt-1 text-xs text-red-600 dark:text-red-400">{fieldErrors.duration}</p>
               ) : (
                 activeScheduleWindow && (
-                  <p className="mt-1 text-xs text-gray-500">
+                  <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">
                     {t('appointmentForm.scheduledUntil', {
                       time: formatTimeOfDayInZone(activeScheduleWindow.end, CLINIC_TIME_ZONE).slice(0, 5),
                     })}
@@ -758,9 +758,9 @@ export default function AppointmentFormPage() {
             <div className="mb-6">
               <div className="flex items-center justify-between mb-1">
                 <label className="block text-sm font-medium text-gray-700" htmlFor="notes">
-                  {t('common.notes')} <span className="text-gray-400 font-normal">{t('common.optional')}</span>
+                  {t('common.notes')} <span className="text-gray-400 dark:text-gray-500 font-normal">{t('common.optional')}</span>
                 </label>
-                <span className="text-xs text-gray-400">{form.notes.length}/500</span>
+                <span className="text-xs text-gray-400 dark:text-gray-500">{form.notes.length}/500</span>
               </div>
               <textarea
                 id="notes"
@@ -768,17 +768,17 @@ export default function AppointmentFormPage() {
                 maxLength={500}
                 value={form.notes}
                 onChange={(e) => setForm((prev) => ({ ...prev, notes: e.target.value }))}
-                className={`w-full rounded-lg border px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-blue-500 ${
-                  fieldErrors.notes ? 'border-red-400 bg-red-50' : 'border-gray-300'
+                className={`w-full rounded-lg border px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-blue-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 ${
+                  fieldErrors.notes ? 'border-red-400 dark:border-red-600 bg-red-50 dark:bg-red-950/40' : 'border-gray-300 dark:border-gray-600'
                 }`}
               />
-              {fieldErrors.notes && <p className="mt-1 text-xs text-red-600">{fieldErrors.notes}</p>}
+              {fieldErrors.notes && <p className="mt-1 text-xs text-red-600 dark:text-red-400">{fieldErrors.notes}</p>}
             </div>
 
             {!isEdit && (
               <div className="mb-6">
-                <label className="block text-sm font-medium text-gray-700 mb-2" htmlFor="procedures">
-                  {t('common.procedures')} <span className="text-gray-400 font-normal">{t('common.optional')}</span>
+                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2" htmlFor="procedures">
+                  {t('common.procedures')} <span className="text-gray-400 dark:text-gray-500 font-normal">{t('common.optional')}</span>
                 </label>
                 <MultiSelectDropdown
                   id="procedures"
@@ -790,7 +790,7 @@ export default function AppointmentFormPage() {
                   onChange={setSelectedProcedureIds}
                   placeholder={t('appointmentForm.noProceduresSelected')}
                 />
-                <p className="mt-1 text-xs text-gray-500">
+                <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">
                   {t('appointmentForm.proceduresHint')}
                 </p>
               </div>
@@ -800,7 +800,7 @@ export default function AppointmentFormPage() {
               <Link
                 to="/appointments"
                 state={backState}
-                className="rounded-lg border border-gray-300 px-4 py-2 text-sm font-semibold text-gray-700 hover:bg-gray-50 transition-colors"
+                className="rounded-lg border border-gray-300 dark:border-gray-600 px-4 py-2 text-sm font-semibold text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors"
               >
                 {t('common.cancel')}
               </Link>

@@ -297,7 +297,7 @@ export default function AppointmentsPage() {
         disabled={updatingId === appt.id}
         onClick={(e) => e.stopPropagation()}
         onChange={(e) => void handleStatusChange(appt, e.target.value as 'Completed' | 'Cancelled')}
-        className="rounded border border-white/70 bg-white/70 px-1 py-0.5 text-[10px] font-medium text-gray-700 focus:outline-none focus:ring-1 focus:ring-blue-500 disabled:opacity-60"
+        className="rounded border border-white/70 dark:border-white/20 bg-white/70 dark:bg-black/30 px-1 py-0.5 text-[10px] font-medium text-gray-700 dark:text-gray-100 focus:outline-none focus:ring-1 focus:ring-blue-500 disabled:opacity-60"
       >
         <option value="Pending">{statusLabel('Pending')}</option>
         <option value="Completed">{statusLabel('Completed')}</option>
@@ -312,8 +312,8 @@ export default function AppointmentsPage() {
     <div className="mx-auto max-w-6xl px-6 py-10">
       <div className="flex items-center justify-between mb-6">
         <div>
-          <h1 className="text-2xl font-semibold text-gray-800">{t('appointments.title')}</h1>
-          <p className="text-sm text-gray-500 mt-1">{t('appointments.subtitle')}</p>
+          <h1 className="text-2xl font-semibold text-gray-800 dark:text-gray-100">{t('appointments.title')}</h1>
+          <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">{t('appointments.subtitle')}</p>
         </div>
         <Link
           to="/appointments/new"
@@ -325,13 +325,13 @@ export default function AppointmentsPage() {
       </div>
 
       {error && (
-        <div className="mb-4 rounded-lg bg-red-50 border border-red-200 px-4 py-3 text-sm text-red-700">
+        <div className="mb-4 rounded-lg bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-700 px-4 py-3 text-sm text-red-700 dark:text-red-300">
           {error}
         </div>
       )}
 
-      <div className="rounded-2xl bg-white shadow-md overflow-hidden">
-        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-gray-100 px-6 py-4">
+      <div className="rounded-2xl bg-white dark:bg-gray-800 shadow-md overflow-hidden">
+        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-gray-100 dark:border-gray-700 px-6 py-4">
           <div className="flex flex-wrap items-center gap-4">
             <div className="flex items-center gap-2">
               <button
@@ -339,11 +339,11 @@ export default function AppointmentsPage() {
                 onClick={() => setWeekStart((prev) => addDays(prev, -7))}
                 disabled={loading}
                 aria-label={t('appointments.previousWeek')}
-                className="flex h-8 w-8 items-center justify-center rounded-lg border border-gray-300 text-gray-600 hover:bg-gray-50 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+                className="flex h-8 w-8 items-center justify-center rounded-lg border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-white hover:bg-gray-50 dark:hover:bg-gray-700 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
               >
                 ‹
               </button>
-              <span className="text-sm font-semibold text-gray-800 min-w-[180px] text-center">
+              <span className="text-sm font-semibold text-gray-800 dark:text-gray-100 min-w-[180px] text-center">
                 {weekRangeLabel}
               </span>
               <button
@@ -351,7 +351,7 @@ export default function AppointmentsPage() {
                 onClick={() => setWeekStart((prev) => addDays(prev, 7))}
                 disabled={loading}
                 aria-label={t('appointments.nextWeek')}
-                className="flex h-8 w-8 items-center justify-center rounded-lg border border-gray-300 text-gray-600 hover:bg-gray-50 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+                className="flex h-8 w-8 items-center justify-center rounded-lg border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-white hover:bg-gray-50 dark:hover:bg-gray-700 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
               >
                 ›
               </button>
@@ -359,7 +359,7 @@ export default function AppointmentsPage() {
 
             {!isDoctorRole && (
               <div className="flex items-center gap-2">
-                <label htmlFor="doctorFilter" className="text-sm font-medium text-gray-600">
+                <label htmlFor="doctorFilter" className="text-sm font-medium text-gray-600 dark:text-gray-300">
                   {t('common.doctor')}
                 </label>
                 <MultiSelectDropdown
@@ -373,7 +373,7 @@ export default function AppointmentsPage() {
             )}
 
             <div className="flex items-center gap-2">
-              <label htmlFor="patientFilter" className="text-sm font-medium text-gray-600">
+              <label htmlFor="patientFilter" className="text-sm font-medium text-gray-600 dark:text-gray-300">
                 {t('common.patient')}
               </label>
               <div className="w-48">
@@ -393,14 +393,14 @@ export default function AppointmentsPage() {
             </div>
 
             <div className="flex items-center gap-2">
-              <label htmlFor="procedureFilter" className="text-sm font-medium text-gray-600">
+              <label htmlFor="procedureFilter" className="text-sm font-medium text-gray-600 dark:text-gray-300">
                 {t('common.procedures')}
               </label>
               <select
                 id="procedureFilter"
                 value={procedureFilterId}
                 onChange={(e) => setProcedureFilterId(e.target.value)}
-                className="rounded-lg border border-gray-300 px-3 py-1.5 text-sm text-gray-700 outline-none focus:ring-2 focus:ring-blue-500"
+                className="rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 px-3 py-1.5 text-sm text-gray-700 dark:text-white outline-none focus:ring-2 focus:ring-blue-500"
               >
                 <option value="">{t('appointments.allProcedures')}</option>
                 {procedures.map((p) => (
@@ -412,7 +412,7 @@ export default function AppointmentsPage() {
             </div>
 
             <div className="flex items-center gap-2">
-              <label htmlFor="statusFilter" className="text-sm font-medium text-gray-600">
+              <label htmlFor="statusFilter" className="text-sm font-medium text-gray-600 dark:text-gray-300">
                 {t('common.status')}
               </label>
               <MultiSelectDropdown
@@ -425,7 +425,7 @@ export default function AppointmentsPage() {
             </div>
           </div>
 
-          <div className="flex items-center gap-4 text-xs text-gray-600">
+          <div className="flex items-center gap-4 text-xs text-gray-600 dark:text-gray-300">
             {APPOINTMENT_STATUSES.map((status) => (
               <div key={status} className="flex items-center gap-1.5">
                 <span className={`h-2.5 w-2.5 rounded-full ${STATUS_STYLES[status].dot}`} />
@@ -436,18 +436,18 @@ export default function AppointmentsPage() {
         </div>
 
         {loading ? (
-          <div className="px-6 py-24 text-center text-sm text-gray-500">{t('appointments.loading')}</div>
+          <div className="px-6 py-24 text-center text-sm text-gray-500 dark:text-gray-400">{t('appointments.loading')}</div>
         ) : (
           <div className="overflow-x-auto">
             <div className="min-w-[760px]">
-              <div className="flex border-b border-gray-100">
+              <div className="flex border-b border-gray-100 dark:border-gray-700">
                 <div className="w-16 shrink-0" />
                 {days.map((day) => (
-                  <div key={day.iso} className="flex-1 border-l border-gray-100 px-2 py-3 text-center">
-                    <p className="text-xs font-medium uppercase tracking-wide text-gray-400">
+                  <div key={day.iso} className="flex-1 border-l border-gray-100 dark:border-gray-700 px-2 py-3 text-center">
+                    <p className="text-xs font-medium uppercase tracking-wide text-gray-400 dark:text-gray-500">
                       {t(`daysShort.${day.weekdayKey}`)}
                     </p>
-                    <p className="text-sm font-semibold text-gray-800">{day.dateLabel}</p>
+                    <p className="text-sm font-semibold text-gray-800 dark:text-gray-100">{day.dateLabel}</p>
                   </div>
                 ))}
               </div>
@@ -455,8 +455,8 @@ export default function AppointmentsPage() {
               <div className="flex">
                 <div className="w-16 shrink-0">
                   {HOURS.map((h) => (
-                    <div key={h} className="relative border-b border-gray-50" style={{ height: HOUR_HEIGHT }}>
-                      <span className="absolute -top-2 right-2 text-[11px] text-gray-400">{h}:00</span>
+                    <div key={h} className="relative border-b border-gray-50 dark:border-gray-700/60" style={{ height: HOUR_HEIGHT }}>
+                      <span className="absolute -top-2 right-2 text-[11px] text-gray-700 dark:text-white">{h}:00</span>
                     </div>
                   ))}
                 </div>
@@ -464,11 +464,11 @@ export default function AppointmentsPage() {
                 {days.map((day, dayIndex) => (
                   <div
                     key={day.iso}
-                    className="relative flex-1 border-l border-gray-100"
+                    className="relative flex-1 border-l border-gray-100 dark:border-gray-700"
                     style={{ height: HOURS.length * HOUR_HEIGHT }}
                   >
                     {HOURS.map((h) => (
-                      <div key={h} className="border-b border-gray-50" style={{ height: HOUR_HEIGHT }} />
+                      <div key={h} className="border-b border-gray-50 dark:border-gray-700/60" style={{ height: HOUR_HEIGHT }} />
                     ))}
 
                     {appointmentsByDay[dayIndex].map((item) => {
@@ -496,14 +496,14 @@ export default function AppointmentsPage() {
                                 setGroupModal({ dayLabel: day.dateLabel, appts: item.appts });
                               }
                             }}
-                            className="absolute left-1 right-1 flex cursor-pointer flex-col items-center justify-center gap-0.5 overflow-hidden rounded-lg border-2 border-dashed border-gray-300 bg-gray-50 text-center text-gray-600 shadow-sm transition-colors hover:bg-gray-100"
+                            className="absolute left-1 right-1 flex cursor-pointer flex-col items-center justify-center gap-0.5 overflow-hidden rounded-lg border-2 border-dashed border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-700/60 text-center text-gray-600 dark:text-gray-300 shadow-sm transition-colors hover:bg-gray-100 dark:hover:bg-gray-700"
                             style={{ top, height }}
                           >
-                            <Users className="h-4 w-4 text-gray-400" />
-                            <p className="text-xs font-semibold text-gray-700">
+                            <Users className="h-4 w-4 text-gray-400 dark:text-gray-500" />
+                            <p className="text-xs font-semibold text-gray-700 dark:text-gray-300">
                               {t('appointments.groupCount', { count: item.appts.length })}
                             </p>
-                            <p className="text-[10px] text-gray-400">
+                            <p className="text-[10px] text-gray-400 dark:text-gray-500">
                               {formatMinutesRange(item.startMinutes, item.endMinutes)}
                             </p>
                           </div>
@@ -557,16 +557,16 @@ export default function AppointmentsPage() {
 
       {groupModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 px-4">
-          <div className="bg-white rounded-2xl shadow-md p-6 w-full max-w-md max-h-[80vh] overflow-y-auto">
+          <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-md p-6 w-full max-w-md max-h-[80vh] overflow-y-auto">
             <div className="flex items-center justify-between mb-4">
-              <h2 className="text-lg font-semibold text-gray-800">
+              <h2 className="text-lg font-semibold text-gray-800 dark:text-gray-100">
                 {t('appointments.groupModalTitle', { day: groupModal.dayLabel })}
               </h2>
               <button
                 type="button"
                 onClick={() => setGroupModal(null)}
                 aria-label={t('common.close')}
-                className="text-gray-400 hover:text-gray-600 transition-colors"
+                className="text-gray-400 dark:text-gray-500 hover:text-gray-600 dark:hover:text-gray-300 transition-colors"
               >
                 ✕
               </button>

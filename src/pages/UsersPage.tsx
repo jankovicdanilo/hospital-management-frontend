@@ -96,8 +96,8 @@ export default function UsersPage() {
     <div className="mx-auto max-w-5xl px-6 py-10">
       <div className="flex items-center justify-between mb-6">
         <div>
-          <h1 className="text-2xl font-semibold text-gray-800">{t('users.title')}</h1>
-          <p className="text-sm text-gray-500 mt-1">{t('users.subtitle')}</p>
+          <h1 className="text-2xl font-semibold text-gray-800 dark:text-gray-100">{t('users.title')}</h1>
+          <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">{t('users.subtitle')}</p>
         </div>
         <Link
           to="/users/new"
@@ -108,19 +108,19 @@ export default function UsersPage() {
       </div>
 
       {error && (
-        <div className="mb-4 rounded-lg bg-red-50 border border-red-200 px-4 py-3 text-sm text-red-700">
+        <div className="mb-4 rounded-lg bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-700 px-4 py-3 text-sm text-red-700 dark:text-red-300">
           {error}
         </div>
       )}
 
       {notice && (
-        <div className="mb-4 flex items-start justify-between gap-3 rounded-lg bg-blue-50 border border-blue-200 px-4 py-3 text-sm text-blue-700">
+        <div className="mb-4 flex items-start justify-between gap-3 rounded-lg bg-blue-50 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-700 px-4 py-3 text-sm text-blue-700 dark:text-blue-300">
           <p>{t('users.appliesNextLoginNotice')}</p>
           <button
             type="button"
             onClick={() => setNotice(false)}
             aria-label={t('common.dismiss')}
-            className="text-blue-500 hover:text-blue-700 transition-colors"
+            className="text-blue-500 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 transition-colors"
           >
             ✕
           </button>
@@ -144,13 +144,13 @@ export default function UsersPage() {
       </div>
 
       <div className="relative mb-4 max-w-sm">
-        <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" />
+        <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400 dark:text-gray-500" />
         <input
           type="text"
           value={searchInput}
           onChange={(e) => setSearchInput(e.target.value)}
           placeholder={t('users.searchPlaceholder')}
-          className="w-full rounded-lg border border-gray-300 bg-white pl-9 pr-3 py-2 text-sm text-gray-700 outline-none focus:ring-2 focus:ring-blue-500"
+          className="w-full rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 pl-9 pr-3 py-2 text-sm text-gray-700 dark:text-gray-300 outline-none focus:ring-2 focus:ring-blue-500"
         />
       </div>
 
@@ -160,7 +160,7 @@ export default function UsersPage() {
             header: t('users.columnUsername'),
             render: (u) => (
               <div className="flex items-center gap-2">
-                <span className="font-medium text-gray-800">{u.username}</span>
+                <span className="font-medium text-gray-800 dark:text-gray-100">{u.username}</span>
                 {u.username === user!.username && <Badge color="gray">{t('users.you')}</Badge>}
               </div>
             ),
@@ -179,7 +179,7 @@ export default function UsersPage() {
           <>
             <Link
               to={`/users/${u.id}/edit`}
-              className="rounded-lg border border-gray-300 px-3 py-1.5 text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors"
+              className="rounded-lg border border-gray-300 dark:border-gray-600 px-3 py-1.5 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors"
             >
               {t('common.edit')}
             </Link>
@@ -187,7 +187,7 @@ export default function UsersPage() {
               <button
                 type="button"
                 onClick={() => setPendingDelete(u)}
-                className="rounded-lg border border-red-200 px-3 py-1.5 text-sm font-medium text-red-600 hover:bg-red-50 transition-colors"
+                className="rounded-lg border border-red-200 dark:border-red-800 px-3 py-1.5 text-sm font-medium text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/40 transition-colors"
               >
                 {t('common.delete')}
               </button>
@@ -204,13 +204,13 @@ export default function UsersPage() {
 
       {pendingDelete && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 px-4">
-          <div className="bg-white rounded-2xl shadow-md p-6 w-full max-w-sm">
-            <h2 className="text-lg font-semibold text-gray-800 mb-2">{t('users.deleteTitle')}</h2>
-            <p className="text-sm text-gray-600 mb-6">
+          <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-md p-6 w-full max-w-sm">
+            <h2 className="text-lg font-semibold text-gray-800 dark:text-gray-100 mb-2">{t('users.deleteTitle')}</h2>
+            <p className="text-sm text-gray-600 dark:text-gray-300 mb-6">
               <Trans
                 i18nKey="users.deleteBody"
                 values={{ name: pendingDelete.username }}
-                components={{ bold: <span className="font-medium text-gray-800" /> }}
+                components={{ bold: <span className="font-medium text-gray-800 dark:text-gray-100" /> }}
               />
             </p>
             <div className="flex justify-end gap-3">
@@ -218,7 +218,7 @@ export default function UsersPage() {
                 type="button"
                 onClick={() => setPendingDelete(null)}
                 disabled={deleting}
-                className="rounded-lg border border-gray-300 px-4 py-2 text-sm font-semibold text-gray-700 hover:bg-gray-50 disabled:opacity-60 disabled:cursor-not-allowed transition-colors"
+                className="rounded-lg border border-gray-300 dark:border-gray-600 px-4 py-2 text-sm font-semibold text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 disabled:opacity-60 disabled:cursor-not-allowed transition-colors"
               >
                 {t('common.cancel')}
               </button>
