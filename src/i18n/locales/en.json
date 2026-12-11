@@ -94,6 +94,14 @@
       "previous": "Previous slide",
       "next": "Next slide",
       "goToSlide": "Go to slide {{number}}"
+    },
+    "today": {
+      "title": "Today's Appointments",
+      "subtitle": "Appointments scheduled for today.",
+      "empty": "No appointments scheduled for today."
+    },
+    "quickActions": {
+      "title": "Quick Actions"
     }
   },
   "stats": {
@@ -323,8 +331,8 @@
   "statistics": {
     "title": "Statistics",
     "subtitle": "Clinic performance across the selected date range",
-    "from": "From (UTC)",
-    "to": "To (UTC)",
+    "from": "From",
+    "to": "To",
     "noData": "No data for the selected date range.",
     "doctorsLoadTitle": "Doctors Load",
     "doctorsLoadSubtitle": "Appointments per doctor",

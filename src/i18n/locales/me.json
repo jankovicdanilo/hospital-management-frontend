@@ -94,6 +94,14 @@
       "previous": "Prethodni slajd",
       "next": "Sljedeći slajd",
       "goToSlide": "Idi na slajd {{number}}"
+    },
+    "today": {
+      "title": "Današnji termini",
+      "subtitle": "Termini zakazani za danas.",
+      "empty": "Nema zakazanih termina za danas."
+    },
+    "quickActions": {
+      "title": "Brze akcije"
     }
   },
   "stats": {
@@ -323,8 +331,8 @@
   "statistics": {
     "title": "Statistika",
     "subtitle": "Učinak klinike za izabrani vremenski period",
-    "from": "Od (UTC)",
-    "to": "Do (UTC)",
+    "from": "Od",
+    "to": "Do",
     "noData": "Nema podataka za izabrani vremenski period.",
     "doctorsLoadTitle": "Opterećenje ljekara",
     "doctorsLoadSubtitle": "Broj termina po ljekaru",

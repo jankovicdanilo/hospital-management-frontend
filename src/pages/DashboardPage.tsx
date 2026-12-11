@@ -4,8 +4,11 @@ import { useAuth } from '../context/AuthContext';
 import { getPatients } from '../api/patient';
 import { getDoctors } from '../api/doctor';
 import { getProcedures } from '../api/procedure';
+import { permissions } from '../auth/permissions';
 import StatCard from '../components/StatCard';
 import DashboardCarousel from '../components/DashboardCarousel';
+import DashboardTodayAppointments from '../components/DashboardTodayAppointments';
+import DashboardQuickActions from '../components/DashboardQuickActions';
 
 export default function DashboardPage() {
   const { user } = useAuth();
@@ -20,6 +23,12 @@ export default function DashboardPage() {
     void getProcedures(1, 1, user!.token).then((data) => setProcedureCount(data.totalCount));
   }, [user]);
 
+  // A doctor whose account isn't linked to a doctor record can't have "his own" appointments
+  // resolved, so the appointment endpoint always refuses them (DOCTOR_NOT_LINKED) — skip the
+  // fetch entirely rather than showing a guaranteed error on every dashboard visit.
+  const showTodaySection =
+    permissions.canUseAppointments(user!.role) && (user!.role !== 'Doctor' || user!.doctorId != null);
+
   return (
     <div>
       <DashboardCarousel />
@@ -30,6 +39,17 @@ export default function DashboardPage() {
           <StatCard label={t('stats.totalDoctors')} value={doctorCount ?? '—'} />
           <StatCard label={t('stats.totalProcedures')} value={procedureCount ?? '—'} />
         </div>
+
+        {showTodaySection ? (
+          <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-2">
+            <DashboardTodayAppointments />
+            <DashboardQuickActions />
+          </div>
+        ) : (
+          <div className="mt-6 max-w-md">
+            <DashboardQuickActions />
+          </div>
+        )}
       </div>
     </div>
   );

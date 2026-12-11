@@ -162,9 +162,9 @@ export default function AppointmentDetailPage() {
       ) : !appointment ? null : (
         <>
           <div className="rounded-2xl bg-white dark:bg-gray-800 shadow-md p-8 mb-6">
-            <div className="flex items-start justify-between gap-4">
+            <div className="flex flex-wrap items-start justify-between gap-4">
               <div>
-                <div className="flex items-center gap-3">
+                <div className="flex flex-wrap items-center gap-3">
                   <h1 className="text-2xl font-semibold text-gray-800 dark:text-gray-100">
                     {new Date(appointment.dateTime).toLocaleString('en-US', {
                       weekday: 'short',

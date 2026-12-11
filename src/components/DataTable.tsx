@@ -62,16 +62,17 @@ export default function DataTable<T>({
             ) : rows.length === 0 ? (
                 <div className="px-6 py-12 text-center text-sm text-gray-500 dark:text-gray-400">{emptyMessage}</div>
             ) : (
+                <div className="overflow-x-auto">
                 <table className="w-full text-left text-sm">
                     <thead className="bg-gray-50 dark:bg-gray-800/60 border-b border-gray-100 dark:border-gray-700">
                     <tr>
                         {columns.map((col) => (
-                            <th key={col.header} className="px-6 py-3 font-medium text-gray-500 dark:text-gray-400">
+                            <th key={col.header} className="px-6 py-3 font-medium text-gray-500 dark:text-gray-400 whitespace-nowrap">
                                 {col.header}
                             </th>
                         ))}
                         {actions && (
-                            <th className="px-6 py-3 font-medium text-gray-500 dark:text-gray-400 text-right">{t('common.actions')}</th>
+                            <th className="px-6 py-3 font-medium text-gray-500 dark:text-gray-400 text-right whitespace-nowrap">{t('common.actions')}</th>
                         )}
                     </tr>
                     </thead>
@@ -83,12 +84,12 @@ export default function DataTable<T>({
                             className={`hover:bg-gray-50 dark:hover:bg-gray-700/60 transition-colors ${onRowClick ? 'cursor-pointer' : ''}`}
                         >
                             {columns.map((col) => (
-                                <td key={col.header} className="px-6 py-4 text-gray-600 dark:text-gray-300">
+                                <td key={col.header} className="px-6 py-4 text-gray-600 dark:text-gray-300 whitespace-nowrap">
                                     {col.render(row)}
                                 </td>
                             ))}
                             {actions && (
-                                <td className="px-6 py-4" onClick={(e) => e.stopPropagation()}>
+                                <td className="px-6 py-4 whitespace-nowrap" onClick={(e) => e.stopPropagation()}>
                                     <div className="flex justify-end gap-2">{actions(row)}</div>
                                 </td>
                             )}
@@ -96,6 +97,7 @@ export default function DataTable<T>({
                     ))}
                     </tbody>
                 </table>
+                </div>
             )}
 
             {pagination && !loading && rows.length > 0 && (
