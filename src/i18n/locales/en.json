@@ -73,7 +73,8 @@
     "logout": "Log out",
     "footer": "© {{year}} Danilo Jankovic & Aleksei Kudriavtsev",
     "language": "Language",
-    "toggleTheme": "Toggle theme"
+    "toggleTheme": "Toggle theme",
+    "menu": "Menu"
   },
   "login": {
     "signIn": "Sign In",
