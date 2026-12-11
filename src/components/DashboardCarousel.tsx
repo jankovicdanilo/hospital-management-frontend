@@ -66,7 +66,7 @@ export default function DashboardCarousel() {
       <div
         ref={containerRef}
         onScroll={handleScroll}
-        className="flex h-[420px] sm:h-[520px] lg:h-[620px] snap-x snap-mandatory overflow-x-auto scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        className="flex h-64 sm:h-[420px] lg:h-[520px] xl:h-[620px] snap-x snap-mandatory overflow-x-auto scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
         {SLIDES.map((slide) => (
           <div key={slide.titleKey} className="relative h-full w-full shrink-0 snap-center overflow-hidden">

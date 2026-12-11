@@ -2,9 +2,7 @@ import { useState } from 'react';
 import type { FormEvent } from 'react';
 import { Navigate, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { Moon, Sun } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
-import { useTheme } from '../context/ThemeContext';
 import VersionLabel from '../components/VersionLabel';
 import { loginRequest } from '../api/auth';
 import { getErrorMessage } from '../api/apiErrors';
@@ -13,7 +11,6 @@ export default function LoginPage() {
   const { user, login } = useAuth();
   const navigate = useNavigate();
   const { t } = useTranslation();
-  const { theme, toggleTheme } = useTheme();
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [fieldErrors, setFieldErrors] = useState<{ username?: string; password?: string }>({});
@@ -55,15 +52,8 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center gap-4 bg-gray-100 dark:bg-gray-900">
-      <div className="relative bg-white dark:bg-gray-800 rounded-2xl shadow-md p-8 w-full max-w-md">
-        <button
-          onClick={toggleTheme}
-          aria-label={t('nav.toggleTheme')}
-          className="absolute top-6 right-6 rounded-lg border border-gray-300 dark:border-gray-600 p-2 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-colors"
-        >
-          {theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}
-        </button>
+    <div className="min-h-screen flex flex-col items-center justify-center gap-4 bg-gray-100 dark:bg-gray-900 px-4">
+      <div className="relative bg-white dark:bg-gray-800 rounded-2xl shadow-md p-6 sm:p-8 w-full max-w-md">
         <h1 className="text-2xl font-semibold text-gray-800 dark:text-gray-100 mb-6">{t('login.signIn')}</h1>
 
         {serverError && (

@@ -33,15 +33,15 @@ export default function AuthLayout() {
   return (
     <div className="min-h-screen bg-gray-100 dark:bg-gray-900 flex flex-col">
       <header className="bg-white dark:bg-gray-800 shadow-sm border-b border-gray-100 dark:border-gray-700">
-        <div className="mx-auto max-w-6xl px-6 py-4 flex items-center justify-between gap-6">
-          <div className="flex items-center gap-8">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
+          <div className="flex flex-wrap items-center gap-x-8 gap-y-3">
             <Link
               to="/dashboard"
               className="text-lg font-semibold text-gray-800 dark:text-gray-100 whitespace-nowrap hover:text-gray-600 dark:hover:text-gray-300 transition-colors"
             >
               {t('nav.appName')}
             </Link>
-            <nav className="flex items-center gap-1">
+            <nav className="flex flex-wrap items-center gap-1">
               <NavLink to="/patients" className={navLinkClassName}>
                 {t('nav.patients')}
               </NavLink>
@@ -68,7 +68,7 @@ export default function AuthLayout() {
               )}
             </nav>
           </div>
-          <div className="flex items-center gap-4 shrink-0">
+          <div className="flex flex-wrap items-center gap-3 sm:gap-4">
             <button
               onClick={toggleTheme}
               aria-label={t('nav.toggleTheme')}

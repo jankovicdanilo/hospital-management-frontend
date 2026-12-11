@@ -7,14 +7,14 @@ function buildToken(expiresInSeconds: number): string {
   return `header.${btoa(JSON.stringify(payload))}.signature`;
 }
 
-export function seedLoggedInUser(role: Role = 'Admin', username = 'admin'): void {
+export function seedLoggedInUser(role: Role = 'Admin', username = 'admin', doctorId: number | null = null): void {
   sessionStorage.setItem(
     SESSION_STORAGE_KEY,
     JSON.stringify({
       username,
       email: `${username}@example.com`,
       role,
-      doctorId: null,
+      doctorId,
       token: buildToken(3600),
     }),
   );

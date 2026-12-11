@@ -157,7 +157,7 @@ export default function PatientDetailPage() {
       ) : !patient ? null : (
         <>
           <div className="rounded-2xl bg-white dark:bg-gray-800 shadow-md p-8 mb-6">
-            <div className="flex items-start justify-between gap-4">
+            <div className="flex flex-wrap items-start justify-between gap-4">
               <h1 className="text-2xl font-semibold text-gray-800 dark:text-gray-100">
                 {patient.name} {patient.lastName}
               </h1>
@@ -204,7 +204,7 @@ export default function PatientDetailPage() {
             </div>
           )}
 
-          <div className="mb-4 flex items-end justify-between gap-4">
+          <div className="mb-4 flex flex-wrap items-end justify-between gap-4">
             <div>
               <h2 className="text-lg font-semibold text-gray-800 dark:text-gray-100">{t('patientDetail.appointmentHistory')}</h2>
               <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">{t('patientDetail.appointmentHistorySubtitle')}</p>
