@@ -73,7 +73,8 @@
     "logout": "Odjava",
     "footer": "© {{year}} Danilo Janković i Aleksej Kudrjavcev",
     "language": "Jezik",
-    "toggleTheme": "Promijeni temu"
+    "toggleTheme": "Promijeni temu",
+    "menu": "Meni"
   },
   "login": {
     "signIn": "Prijava",
