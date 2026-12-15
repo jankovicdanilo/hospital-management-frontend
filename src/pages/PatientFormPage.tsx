@@ -140,28 +140,28 @@ export default function PatientFormPage() {
   return (
     <div className="mx-auto max-w-2xl px-6 py-10">
       <div className="mb-6">
-        <h1 className="text-2xl font-semibold text-gray-800">
+        <h1 className="text-2xl font-semibold text-gray-800 dark:text-gray-100">
           {isEdit ? t('patientForm.editTitle') : t('patientForm.addTitle')}
         </h1>
-        <p className="text-sm text-gray-500 mt-1">
+        <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">
           {isEdit ? t('patientForm.editSubtitle') : t('patientForm.addSubtitle')}
         </p>
       </div>
 
-      <div className="rounded-2xl bg-white shadow-md p-8">
+      <div className="rounded-2xl bg-white dark:bg-gray-800 shadow-md p-8">
         {serverError && (
-          <div className="mb-4 rounded-lg bg-red-50 border border-red-200 px-4 py-3 text-sm text-red-700">
+          <div className="mb-4 rounded-lg bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-700 px-4 py-3 text-sm text-red-700 dark:text-red-300">
             {serverError}
           </div>
         )}
 
         {loading ? (
-          <div className="py-12 text-center text-sm text-gray-500">{t('patientForm.loading')}</div>
+          <div className="py-12 text-center text-sm text-gray-500 dark:text-gray-400">{t('patientForm.loading')}</div>
         ) : (
           <form onSubmit={handleSubmit} noValidate>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1" htmlFor="name">
+                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1" htmlFor="name">
                   {t('common.firstName')}
                 </label>
                 <input
@@ -169,15 +169,15 @@ export default function PatientFormPage() {
                   type="text"
                   value={form.name}
                   onChange={(e) => updateField('name', e.target.value)}
-                  className={`w-full rounded-lg border px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-blue-500 ${
-                    fieldErrors.name ? 'border-red-400 bg-red-50' : 'border-gray-300'
+                  className={`w-full rounded-lg border px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-blue-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 ${
+                    fieldErrors.name ? 'border-red-400 dark:border-red-600 bg-red-50 dark:bg-red-950/40' : 'border-gray-300 dark:border-gray-600'
                   }`}
                 />
-                {fieldErrors.name && <p className="mt-1 text-xs text-red-600">{fieldErrors.name}</p>}
+                {fieldErrors.name && <p className="mt-1 text-xs text-red-600 dark:text-red-400">{fieldErrors.name}</p>}
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1" htmlFor="lastName">
+                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1" htmlFor="lastName">
                   {t('common.lastName')}
                 </label>
                 <input
@@ -185,18 +185,18 @@ export default function PatientFormPage() {
                   type="text"
                   value={form.lastName}
                   onChange={(e) => updateField('lastName', e.target.value)}
-                  className={`w-full rounded-lg border px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-blue-500 ${
-                    fieldErrors.lastName ? 'border-red-400 bg-red-50' : 'border-gray-300'
+                  className={`w-full rounded-lg border px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-blue-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 ${
+                    fieldErrors.lastName ? 'border-red-400 dark:border-red-600 bg-red-50 dark:bg-red-950/40' : 'border-gray-300 dark:border-gray-600'
                   }`}
                 />
                 {fieldErrors.lastName && (
-                  <p className="mt-1 text-xs text-red-600">{fieldErrors.lastName}</p>
+                  <p className="mt-1 text-xs text-red-600 dark:text-red-400">{fieldErrors.lastName}</p>
                 )}
               </div>
             </div>
 
             <div className="mb-4">
-              <label className="block text-sm font-medium text-gray-700 mb-1" htmlFor="email">
+              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1" htmlFor="email">
                 {t('common.email')}
               </label>
               <input
@@ -204,34 +204,34 @@ export default function PatientFormPage() {
                 type="email"
                 value={form.email}
                 onChange={(e) => updateField('email', e.target.value)}
-                className={`w-full rounded-lg border px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-blue-500 ${
-                  fieldErrors.email ? 'border-red-400 bg-red-50' : 'border-gray-300'
+                className={`w-full rounded-lg border px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-blue-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 ${
+                  fieldErrors.email ? 'border-red-400 dark:border-red-600 bg-red-50 dark:bg-red-950/40' : 'border-gray-300 dark:border-gray-600'
                 }`}
               />
-              {fieldErrors.email && <p className="mt-1 text-xs text-red-600">{fieldErrors.email}</p>}
+              {fieldErrors.email && <p className="mt-1 text-xs text-red-600 dark:text-red-400">{fieldErrors.email}</p>}
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1" htmlFor="phone">
-                  {t('common.phone')} <span className="text-gray-400 font-normal">{t('common.optional')}</span>
+                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1" htmlFor="phone">
+                  {t('common.phone')} <span className="text-gray-400 dark:text-gray-500 font-normal">{t('common.optional')}</span>
                 </label>
                 <input
                   id="phone"
                   type="tel"
                   value={form.phone}
                   onChange={(e) => updateField('phone', e.target.value)}
-                  className={`w-full rounded-lg border px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-blue-500 ${
-                    fieldErrors.phone ? 'border-red-400 bg-red-50' : 'border-gray-300'
+                  className={`w-full rounded-lg border px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-blue-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 ${
+                    fieldErrors.phone ? 'border-red-400 dark:border-red-600 bg-red-50 dark:bg-red-950/40' : 'border-gray-300 dark:border-gray-600'
                   }`}
                 />
                 {fieldErrors.phone && (
-                  <p className="mt-1 text-xs text-red-600">{fieldErrors.phone}</p>
+                  <p className="mt-1 text-xs text-red-600 dark:text-red-400">{fieldErrors.phone}</p>
                 )}
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1" htmlFor="dateOfBirth">
+                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1" htmlFor="dateOfBirth">
                   {t('common.dateOfBirth')}
                 </label>
                 <input
@@ -239,12 +239,12 @@ export default function PatientFormPage() {
                   type="date"
                   value={form.dateOfBirth}
                   onChange={(e) => updateField('dateOfBirth', e.target.value)}
-                  className={`w-full rounded-lg border px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-blue-500 ${
-                    fieldErrors.dateOfBirth ? 'border-red-400 bg-red-50' : 'border-gray-300'
+                  className={`w-full rounded-lg border px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-blue-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 ${
+                    fieldErrors.dateOfBirth ? 'border-red-400 dark:border-red-600 bg-red-50 dark:bg-red-950/40' : 'border-gray-300 dark:border-gray-600'
                   }`}
                 />
                 {fieldErrors.dateOfBirth && (
-                  <p className="mt-1 text-xs text-red-600">{fieldErrors.dateOfBirth}</p>
+                  <p className="mt-1 text-xs text-red-600 dark:text-red-400">{fieldErrors.dateOfBirth}</p>
                 )}
               </div>
             </div>
@@ -252,7 +252,7 @@ export default function PatientFormPage() {
             <div className="flex justify-end gap-3">
               <Link
                 to="/patients"
-                className="rounded-lg border border-gray-300 px-4 py-2 text-sm font-semibold text-gray-700 hover:bg-gray-50 transition-colors"
+                className="rounded-lg border border-gray-300 dark:border-gray-600 px-4 py-2 text-sm font-semibold text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors"
               >
                 {t('common.cancel')}
               </Link>

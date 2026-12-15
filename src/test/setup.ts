@@ -16,6 +16,22 @@ class ResizeObserverStub implements ResizeObserver {
 
 vi.stubGlobal('ResizeObserver', ResizeObserverStub);
 
+if (!window.matchMedia) {
+  Object.defineProperty(window, 'matchMedia', {
+    writable: true,
+    value: (query: string) => ({
+      matches: false,
+      media: query,
+      onchange: null,
+      addListener: () => {},
+      removeListener: () => {},
+      addEventListener: () => {},
+      removeEventListener: () => {},
+      dispatchEvent: () => false,
+    }),
+  });
+}
+
 vi.stubEnv('VITE_AUTH_SERVICE_URL', 'http://auth.test');
 vi.stubEnv('VITE_QUERY_SERVICE_SERVICE_URL', 'http://query.test');
 vi.stubEnv('VITE_COMMAND_SERVICE_SERVICE_URL', 'http://command.test');

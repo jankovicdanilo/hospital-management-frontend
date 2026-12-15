@@ -24,7 +24,7 @@ interface AvatarProps {
 export default function Avatar({ name, size = 'sm' }: AvatarProps) {
   return (
     <span
-      className={`flex shrink-0 items-center justify-center rounded-full bg-blue-100 font-semibold text-blue-700 ${sizeClasses[size]}`}
+      className={`flex shrink-0 items-center justify-center rounded-full bg-blue-100 dark:bg-blue-950/60 font-semibold text-blue-700 dark:text-blue-300 ${sizeClasses[size]}`}
     >
       {getInitials(name)}
     </span>

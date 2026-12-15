@@ -6,7 +6,7 @@ interface VersionLabelProps {
   prefix?: string;
 }
 
-export default function VersionLabel({ className = 'text-gray-400', prefix = '' }: VersionLabelProps) {
+export default function VersionLabel({ className = 'text-gray-400 dark:text-gray-500', prefix = '' }: VersionLabelProps) {
   const version = useVersion();
 
   if (!version) {

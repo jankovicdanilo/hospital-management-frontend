@@ -52,19 +52,19 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center gap-4 bg-gray-100">
-      <div className="bg-white rounded-2xl shadow-md p-8 w-full max-w-md">
-        <h1 className="text-2xl font-semibold text-gray-800 mb-6">{t('login.signIn')}</h1>
+    <div className="min-h-screen flex flex-col items-center justify-center gap-4 bg-gray-100 dark:bg-gray-900 px-4">
+      <div className="relative bg-white dark:bg-gray-800 rounded-2xl shadow-md p-6 sm:p-8 w-full max-w-md">
+        <h1 className="text-2xl font-semibold text-gray-800 dark:text-gray-100 mb-6">{t('login.signIn')}</h1>
 
         {serverError && (
-          <div className="mb-4 rounded-lg bg-red-50 border border-red-200 px-4 py-3 text-sm text-red-700">
+          <div className="mb-4 rounded-lg bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-700 px-4 py-3 text-sm text-red-700 dark:text-red-300">
             {serverError}
           </div>
         )}
 
         <form onSubmit={handleSubmit} noValidate>
           <div className="mb-4">
-            <label className="block text-sm font-medium text-gray-700 mb-1" htmlFor="username">
+            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1" htmlFor="username">
               {t('login.username')}
             </label>
             <input
@@ -73,17 +73,17 @@ export default function LoginPage() {
               autoComplete="username"
               value={username}
               onChange={(e) => setUsername(e.target.value)}
-              className={`w-full rounded-lg border px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-blue-500 ${
-                fieldErrors.username ? 'border-red-400 bg-red-50' : 'border-gray-300'
+              className={`w-full rounded-lg border px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-blue-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 ${
+                fieldErrors.username ? 'border-red-400 dark:border-red-600 bg-red-50 dark:bg-red-950/40' : 'border-gray-300 dark:border-gray-600'
               }`}
             />
             {fieldErrors.username && (
-              <p className="mt-1 text-xs text-red-600">{fieldErrors.username}</p>
+              <p className="mt-1 text-xs text-red-600 dark:text-red-400">{fieldErrors.username}</p>
             )}
           </div>
 
           <div className="mb-6">
-            <label className="block text-sm font-medium text-gray-700 mb-1" htmlFor="password">
+            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1" htmlFor="password">
               {t('login.password')}
             </label>
             <input
@@ -92,12 +92,12 @@ export default function LoginPage() {
               autoComplete="current-password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className={`w-full rounded-lg border px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-blue-500 ${
-                fieldErrors.password ? 'border-red-400 bg-red-50' : 'border-gray-300'
+              className={`w-full rounded-lg border px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-blue-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 ${
+                fieldErrors.password ? 'border-red-400 dark:border-red-600 bg-red-50 dark:bg-red-950/40' : 'border-gray-300 dark:border-gray-600'
               }`}
             />
             {fieldErrors.password && (
-              <p className="mt-1 text-xs text-red-600">{fieldErrors.password}</p>
+              <p className="mt-1 text-xs text-red-600 dark:text-red-400">{fieldErrors.password}</p>
             )}
           </div>
 
@@ -111,7 +111,7 @@ export default function LoginPage() {
         </form>
       </div>
 
-      <VersionLabel className="text-xs text-gray-400" />
+      <VersionLabel className="text-xs text-gray-400 dark:text-gray-500" />
     </div>
   );
 }

@@ -94,15 +94,15 @@ export default function DoctorStatisticsDetailPage() {
       </div>
 
       {notFound ? (
-        <div className="rounded-2xl bg-white shadow-md p-12 text-center">
-          <p className="text-lg font-semibold text-gray-800">{t('doctorStatistics.notFoundTitle')}</p>
-          <p className="mt-1 text-sm text-gray-500">{t('doctorStatistics.notFoundMessage')}</p>
+        <div className="rounded-2xl bg-white dark:bg-gray-800 shadow-md p-12 text-center">
+          <p className="text-lg font-semibold text-gray-800 dark:text-gray-100">{t('doctorStatistics.notFoundTitle')}</p>
+          <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">{t('doctorStatistics.notFoundMessage')}</p>
         </div>
       ) : (
         <>
-          <div className="mb-6 rounded-2xl bg-white shadow-md px-6 py-4 flex flex-wrap items-end gap-4">
+          <div className="mb-6 rounded-2xl bg-white dark:bg-gray-800 shadow-md px-6 py-4 flex flex-wrap items-end gap-4">
             <div>
-              <label htmlFor="doctorStatsFrom" className="block text-sm font-medium text-gray-600 mb-1">
+              <label htmlFor="doctorStatsFrom" className="block text-sm font-medium text-gray-600 dark:text-gray-300 mb-1">
                 {t('statistics.from')}
               </label>
               <DatePicker
@@ -113,7 +113,7 @@ export default function DoctorStatisticsDetailPage() {
               />
             </div>
             <div>
-              <label htmlFor="doctorStatsTo" className="block text-sm font-medium text-gray-600 mb-1">
+              <label htmlFor="doctorStatsTo" className="block text-sm font-medium text-gray-600 dark:text-gray-300 mb-1">
                 {t('statistics.to')}
               </label>
               <DatePicker
@@ -126,13 +126,13 @@ export default function DoctorStatisticsDetailPage() {
           </div>
 
           {error && (
-            <div className="mb-6 rounded-lg bg-red-50 border border-red-200 px-4 py-3 text-sm text-red-700">
+            <div className="mb-6 rounded-lg bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-700 px-4 py-3 text-sm text-red-700 dark:text-red-300">
               <p>{error}</p>
               {isRetryable && (
                 <button
                   type="button"
                   onClick={() => void loadStats()}
-                  className="mt-3 rounded-lg border border-red-300 px-3 py-1.5 text-sm font-medium text-red-700 hover:bg-red-100 transition-colors"
+                  className="mt-3 rounded-lg border border-red-300 dark:border-red-700 px-3 py-1.5 text-sm font-medium text-red-700 dark:text-red-300 hover:bg-red-100 dark:hover:bg-red-900/40 transition-colors"
                 >
                   {t('common.retry')}
                 </button>
@@ -141,13 +141,13 @@ export default function DoctorStatisticsDetailPage() {
           )}
 
           {loading ? (
-            <div className="rounded-2xl bg-white shadow-md p-12 text-center text-sm text-gray-500">
+            <div className="rounded-2xl bg-white dark:bg-gray-800 shadow-md p-12 text-center text-sm text-gray-500 dark:text-gray-400">
               {t('doctorStatistics.loading')}
             </div>
           ) : (
             stats && (
               <>
-                <h1 className="text-2xl font-semibold text-gray-800 mb-6">{stats.doctorName}</h1>
+                <h1 className="text-2xl font-semibold text-gray-800 dark:text-gray-100 mb-6">{stats.doctorName}</h1>
 
                 <div className="grid grid-cols-2 gap-4 sm:grid-cols-4 mb-6">
                   <StatCard label={t('doctorStatistics.appointments')} value={stats.appointmentCount} />
@@ -157,11 +157,11 @@ export default function DoctorStatisticsDetailPage() {
                 </div>
 
                 <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-                  <div className="rounded-2xl bg-white shadow-md p-6">
-                    <h2 className="text-lg font-semibold text-gray-800">
+                  <div className="rounded-2xl bg-white dark:bg-gray-800 shadow-md p-6">
+                    <h2 className="text-lg font-semibold text-gray-800 dark:text-gray-100">
                       {t('doctorStatistics.statusBreakdownTitle')}
                     </h2>
-                    <p className="text-sm text-gray-500 mt-1 mb-4">
+                    <p className="text-sm text-gray-500 dark:text-gray-400 mt-1 mb-4">
                       {t('doctorStatistics.statusBreakdownSubtitle')}
                     </p>
                     {hasStatusData ? (
@@ -173,19 +173,19 @@ export default function DoctorStatisticsDetailPage() {
                         formatValue={(v) => String(Math.round(v))}
                       />
                     ) : (
-                      <div className="py-16 text-center text-sm text-gray-500">{t('statistics.noData')}</div>
+                      <div className="py-16 text-center text-sm text-gray-500 dark:text-gray-400">{t('statistics.noData')}</div>
                     )}
                   </div>
 
-                  <div className="rounded-2xl bg-white shadow-md p-6">
-                    <h2 className="text-lg font-semibold text-gray-800">
+                  <div className="rounded-2xl bg-white dark:bg-gray-800 shadow-md p-6">
+                    <h2 className="text-lg font-semibold text-gray-800 dark:text-gray-100">
                       {t('doctorStatistics.visitsOverTimeTitle')}
                     </h2>
-                    <p className="text-sm text-gray-500 mt-1 mb-4">
+                    <p className="text-sm text-gray-500 dark:text-gray-400 mt-1 mb-4">
                       {t('doctorStatistics.visitsOverTimeSubtitle')}
                     </p>
                     {stats.visitsOverTime.length === 0 ? (
-                      <div className="py-16 text-center text-sm text-gray-500">{t('statistics.noData')}</div>
+                      <div className="py-16 text-center text-sm text-gray-500 dark:text-gray-400">{t('statistics.noData')}</div>
                     ) : (
                       <LineChart
                         data={stats.visitsOverTime}
@@ -198,29 +198,29 @@ export default function DoctorStatisticsDetailPage() {
                   </div>
                 </div>
 
-                <div className="mt-6 rounded-2xl bg-white shadow-md p-6">
-                  <h2 className="text-lg font-semibold text-gray-800 mb-4">
+                <div className="mt-6 rounded-2xl bg-white dark:bg-gray-800 shadow-md p-6">
+                  <h2 className="text-lg font-semibold text-gray-800 dark:text-gray-100 mb-4">
                     {t('doctorStatistics.topProceduresTitle')}
                   </h2>
                   {stats.topProcedures.length === 0 ? (
-                    <div className="py-8 text-center text-sm text-gray-500">{t('statistics.noData')}</div>
+                    <div className="py-8 text-center text-sm text-gray-500 dark:text-gray-400">{t('statistics.noData')}</div>
                   ) : (
                     <table className="w-full text-left text-sm">
-                      <thead className="border-b border-gray-100">
+                      <thead className="border-b border-gray-100 dark:border-gray-700">
                         <tr>
-                          <th className="py-2 pr-4 font-medium text-gray-500">{t('statistics.columnName')}</th>
-                          <th className="py-2 pr-4 font-medium text-gray-500">
+                          <th className="py-2 pr-4 font-medium text-gray-500 dark:text-gray-400">{t('statistics.columnName')}</th>
+                          <th className="py-2 pr-4 font-medium text-gray-500 dark:text-gray-400">
                             {t('doctorStatistics.columnTimesPerformed')}
                           </th>
-                          <th className="py-2 font-medium text-gray-500">{t('statistics.columnRevenue')}</th>
+                          <th className="py-2 font-medium text-gray-500 dark:text-gray-400">{t('statistics.columnRevenue')}</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-gray-100">
+                      <tbody className="divide-y divide-gray-100 dark:divide-gray-700">
                         {stats.topProcedures.map((p) => (
                           <tr key={p.procedureId}>
-                            <td className="py-2 pr-4 text-gray-600">{p.procedureName}</td>
-                            <td className="py-2 pr-4 text-gray-600">{p.timesPerformed}</td>
-                            <td className="py-2 text-gray-600">{formatCurrency(p.revenue)}</td>
+                            <td className="py-2 pr-4 text-gray-600 dark:text-gray-300">{p.procedureName}</td>
+                            <td className="py-2 pr-4 text-gray-600 dark:text-gray-300">{p.timesPerformed}</td>
+                            <td className="py-2 text-gray-600 dark:text-gray-300">{formatCurrency(p.revenue)}</td>
                           </tr>
                         ))}
                       </tbody>
@@ -228,25 +228,25 @@ export default function DoctorStatisticsDetailPage() {
                   )}
                 </div>
 
-                <div className="mt-6 rounded-2xl bg-white shadow-md p-6">
-                  <h2 className="text-lg font-semibold text-gray-800 mb-4">{t('statistics.topPatientsTitle')}</h2>
+                <div className="mt-6 rounded-2xl bg-white dark:bg-gray-800 shadow-md p-6">
+                  <h2 className="text-lg font-semibold text-gray-800 dark:text-gray-100 mb-4">{t('statistics.topPatientsTitle')}</h2>
                   {stats.topPatients.length === 0 ? (
-                    <div className="py-8 text-center text-sm text-gray-500">{t('statistics.noData')}</div>
+                    <div className="py-8 text-center text-sm text-gray-500 dark:text-gray-400">{t('statistics.noData')}</div>
                   ) : (
                     <table className="w-full text-left text-sm">
-                      <thead className="border-b border-gray-100">
+                      <thead className="border-b border-gray-100 dark:border-gray-700">
                         <tr>
-                          <th className="py-2 pr-4 font-medium text-gray-500">{t('statistics.columnName')}</th>
-                          <th className="py-2 pr-4 font-medium text-gray-500">{t('statistics.columnVisits')}</th>
-                          <th className="py-2 font-medium text-gray-500">{t('statistics.columnRevenue')}</th>
+                          <th className="py-2 pr-4 font-medium text-gray-500 dark:text-gray-400">{t('statistics.columnName')}</th>
+                          <th className="py-2 pr-4 font-medium text-gray-500 dark:text-gray-400">{t('statistics.columnVisits')}</th>
+                          <th className="py-2 font-medium text-gray-500 dark:text-gray-400">{t('statistics.columnRevenue')}</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-gray-100">
+                      <tbody className="divide-y divide-gray-100 dark:divide-gray-700">
                         {stats.topPatients.map((p) => (
                           <tr key={p.patientId}>
-                            <td className="py-2 pr-4 text-gray-600">{p.patientName}</td>
-                            <td className="py-2 pr-4 text-gray-600">{p.visits}</td>
-                            <td className="py-2 text-gray-600">{formatCurrency(p.revenue)}</td>
+                            <td className="py-2 pr-4 text-gray-600 dark:text-gray-300">{p.patientName}</td>
+                            <td className="py-2 pr-4 text-gray-600 dark:text-gray-300">{p.visits}</td>
+                            <td className="py-2 text-gray-600 dark:text-gray-300">{formatCurrency(p.revenue)}</td>
                           </tr>
                         ))}
                       </tbody>

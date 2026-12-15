@@ -229,22 +229,22 @@ export default function DoctorDetailPage() {
       </div>
 
       {error && (
-        <div className="mb-4 rounded-lg bg-red-50 border border-red-200 px-4 py-3 text-sm text-red-700">
+        <div className="mb-4 rounded-lg bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-700 px-4 py-3 text-sm text-red-700 dark:text-red-300">
           {error}
         </div>
       )}
 
       {loading ? (
-        <div className="rounded-2xl bg-white shadow-md p-12 text-center text-sm text-gray-500">
+        <div className="rounded-2xl bg-white dark:bg-gray-800 shadow-md p-12 text-center text-sm text-gray-500">
           {t('doctorDetail.loading')}
         </div>
       ) : !doctor ? null : (
         <>
-          <div className="rounded-2xl bg-white shadow-md p-8 mb-6">
+          <div className="rounded-2xl bg-white dark:bg-gray-800 shadow-md p-8 mb-6">
             <div className="flex items-center gap-4">
               <Avatar name={`${doctor.firstName ?? ''} ${doctor.lastName ?? ''}`} size="lg" />
               <div>
-                <h1 className="text-2xl font-semibold text-gray-800">
+                <h1 className="text-2xl font-semibold text-gray-800 dark:text-gray-100">
                   {doctor.firstName ?? '—'} {doctor.lastName ?? ''}
                 </h1>
                 {doctor.specialization && (
@@ -257,23 +257,23 @@ export default function DoctorDetailPage() {
 
             <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-4 border-t border-gray-100 pt-6">
               <div>
-                <p className="text-xs font-medium uppercase tracking-wide text-gray-500">{t('common.email')}</p>
-                <p className="mt-1 text-sm font-medium text-gray-800">{doctor.email ?? '—'}</p>
+                <p className="text-xs font-medium uppercase tracking-wide text-gray-500 dark:text-gray-400">{t('common.email')}</p>
+                <p className="mt-1 text-sm font-medium text-gray-800 dark:text-gray-100 dark:text-gray-100">{doctor.email ?? '—'}</p>
               </div>
               <div>
-                <p className="text-xs font-medium uppercase tracking-wide text-gray-500">{t('common.phone')}</p>
-                <p className="mt-1 text-sm font-medium text-gray-800">{doctor.phone ?? '—'}</p>
+                <p className="text-xs font-medium uppercase tracking-wide text-gray-500 dark:text-gray-400">{t('common.phone')}</p>
+                <p className="mt-1 text-sm font-medium text-gray-800 dark:text-gray-100 dark:text-gray-100">{doctor.phone ?? '—'}</p>
               </div>
             </div>
           </div>
 
           <div className="mb-4">
-            <h2 className="text-lg font-semibold text-gray-800">{t('doctorDetail.weeklySchedule')}</h2>
-            <p className="text-sm text-gray-500 mt-1">{t('doctorDetail.weeklyScheduleSubtitle')}</p>
+            <h2 className="text-lg font-semibold text-gray-800 dark:text-gray-100">{t('doctorDetail.weeklySchedule')}</h2>
+            <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">{t('doctorDetail.weeklyScheduleSubtitle')}</p>
           </div>
 
-          <div className="rounded-2xl bg-white shadow-md overflow-hidden">
-            <div className="divide-y divide-gray-100">
+          <div className="rounded-2xl bg-white dark:bg-gray-800 shadow-md overflow-hidden">
+            <div className="divide-y divide-gray-100 dark:divide-gray-700">
               {WEEKDAYS.map((day) => {
                 const schedule = scheduleForDay(day);
                 const isEditing = editingDay === day;
@@ -282,14 +282,14 @@ export default function DoctorDetailPage() {
                   <div key={day} className="px-6 py-4">
                     <div className="flex items-center justify-between gap-4">
                       <div>
-                        <p className="font-medium text-gray-800">{translateDayOfWeek(t, day)}</p>
+                        <p className="font-medium text-gray-800 dark:text-gray-100">{translateDayOfWeek(t, day)}</p>
                         {!isEditing &&
                           (schedule ? (
-                            <p className="text-sm text-gray-600 mt-0.5">
+                            <p className="text-sm text-gray-600 dark:text-gray-300 mt-0.5">
                               {formatHour(schedule.startHour)}–{formatHour(schedule.endHour)}
                             </p>
                           ) : (
-                            <p className="text-sm text-gray-400 mt-0.5">{t('doctorDetail.notScheduled')}</p>
+                            <p className="text-sm text-gray-400 dark:text-gray-500 mt-0.5">{t('doctorDetail.notScheduled')}</p>
                           ))}
                       </div>
 
@@ -300,14 +300,14 @@ export default function DoctorDetailPage() {
                               <button
                                 type="button"
                                 onClick={() => startEdit(schedule)}
-                                className="rounded-lg border border-gray-300 px-3 py-1.5 text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors"
+                                className="rounded-lg border border-gray-300 dark:border-gray-600 px-3 py-1.5 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors"
                               >
                                 {t('common.edit')}
                               </button>
                               <button
                                 type="button"
                                 onClick={() => setPendingDelete({ schedule: schedule.schedule, day })}
-                                className="rounded-lg border border-red-200 px-3 py-1.5 text-sm font-medium text-red-600 hover:bg-red-50 transition-colors"
+                                className="rounded-lg border border-red-200 dark:border-red-800 px-3 py-1.5 text-sm font-medium text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/40 transition-colors"
                               >
                                 {t('common.remove')}
                               </button>
@@ -316,7 +316,7 @@ export default function DoctorDetailPage() {
                             <button
                               type="button"
                               onClick={() => startAdd(day)}
-                              className="rounded-lg border border-gray-300 px-3 py-1.5 text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors"
+                              className="rounded-lg border border-gray-300 dark:border-gray-600 px-3 py-1.5 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors"
                             >
                               {t('doctorDetail.addSchedule')}
                             </button>
@@ -329,17 +329,17 @@ export default function DoctorDetailPage() {
                       <form
                         onSubmit={(e) => handleSubmit(e, day)}
                         noValidate
-                        className="mt-4 rounded-lg bg-gray-50 p-4"
+                        className="mt-4 rounded-lg bg-gray-50 dark:bg-gray-800/60 p-4"
                       >
                         {formErrors.general && (
-                          <div className="mb-3 rounded-lg bg-red-50 border border-red-200 px-3 py-2 text-xs text-red-700">
+                          <div className="mb-3 rounded-lg bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-700 px-3 py-2 text-xs text-red-700 dark:text-red-300">
                             {formErrors.general}
                           </div>
                         )}
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                           <div>
                             <label
-                              className="block text-xs font-medium text-gray-700 mb-1"
+                              className="block text-xs font-medium text-gray-700 dark:text-gray-300 mb-1"
                               htmlFor={`start-${day}`}
                             >
                               {t('doctorDetail.startHour')}
@@ -353,20 +353,20 @@ export default function DoctorDetailPage() {
                               onChange={(e) =>
                                 setForm((prev) => ({ ...prev, startHour: e.target.value }))
                               }
-                              className={`w-full rounded-lg border px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-blue-500 ${
+                              className={`w-full rounded-lg border px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-blue-500 text-gray-900 dark:text-gray-100 ${
                                 formErrors.startHour
-                                  ? 'border-red-400 bg-red-50'
-                                  : 'border-gray-300 bg-white'
+                                  ? 'border-red-400 dark:border-red-600 bg-red-50 dark:bg-red-950/40'
+                                  : 'border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700'
                               }`}
                             />
                             {formErrors.startHour && (
-                              <p className="mt-1 text-xs text-red-600">{formErrors.startHour}</p>
+                              <p className="mt-1 text-xs text-red-600 dark:text-red-400">{formErrors.startHour}</p>
                             )}
                           </div>
 
                           <div>
                             <label
-                              className="block text-xs font-medium text-gray-700 mb-1"
+                              className="block text-xs font-medium text-gray-700 dark:text-gray-300 mb-1"
                               htmlFor={`end-${day}`}
                             >
                               {t('doctorDetail.endHour')}
@@ -380,14 +380,14 @@ export default function DoctorDetailPage() {
                               onChange={(e) =>
                                 setForm((prev) => ({ ...prev, endHour: e.target.value }))
                               }
-                              className={`w-full rounded-lg border px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-blue-500 ${
+                              className={`w-full rounded-lg border px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-blue-500 text-gray-900 dark:text-gray-100 ${
                                 formErrors.endHour
-                                  ? 'border-red-400 bg-red-50'
-                                  : 'border-gray-300 bg-white'
+                                  ? 'border-red-400 dark:border-red-600 bg-red-50 dark:bg-red-950/40'
+                                  : 'border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700'
                               }`}
                             />
                             {formErrors.endHour && (
-                              <p className="mt-1 text-xs text-red-600">{formErrors.endHour}</p>
+                              <p className="mt-1 text-xs text-red-600 dark:text-red-400">{formErrors.endHour}</p>
                             )}
                           </div>
                         </div>
@@ -397,7 +397,7 @@ export default function DoctorDetailPage() {
                             type="button"
                             onClick={cancelEdit}
                             disabled={saving}
-                            className="rounded-lg border border-gray-300 px-4 py-2 text-sm font-semibold text-gray-700 hover:bg-gray-50 disabled:opacity-60 disabled:cursor-not-allowed transition-colors"
+                            className="rounded-lg border border-gray-300 dark:border-gray-600 px-4 py-2 text-sm font-semibold text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 disabled:opacity-60 disabled:cursor-not-allowed transition-colors"
                           >
                             {t('common.cancel')}
                           </button>
@@ -421,13 +421,13 @@ export default function DoctorDetailPage() {
 
       {pendingDelete && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 px-4">
-          <div className="bg-white rounded-2xl shadow-md p-6 w-full max-w-sm">
-            <h2 className="text-lg font-semibold text-gray-800 mb-2">{t('doctorDetail.removeScheduleTitle')}</h2>
-            <p className="text-sm text-gray-600 mb-6">
+          <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-md p-6 w-full max-w-sm">
+            <h2 className="text-lg font-semibold text-gray-800 dark:text-gray-100 mb-2">{t('doctorDetail.removeScheduleTitle')}</h2>
+            <p className="text-sm text-gray-600 dark:text-gray-300 mb-6">
               <Trans
                 i18nKey="doctorDetail.removeScheduleBody"
                 values={{ day: translateDayOfWeek(t, pendingDelete.day) }}
-                components={{ bold: <span className="font-medium text-gray-800" /> }}
+                components={{ bold: <span className="font-medium text-gray-800 dark:text-gray-100" /> }}
               />
             </p>
             <div className="flex justify-end gap-3">
@@ -435,7 +435,7 @@ export default function DoctorDetailPage() {
                 type="button"
                 onClick={() => setPendingDelete(null)}
                 disabled={deleting}
-                className="rounded-lg border border-gray-300 px-4 py-2 text-sm font-semibold text-gray-700 hover:bg-gray-50 disabled:opacity-60 disabled:cursor-not-allowed transition-colors"
+                className="rounded-lg border border-gray-300 dark:border-gray-600 px-4 py-2 text-sm font-semibold text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 disabled:opacity-60 disabled:cursor-not-allowed transition-colors"
               >
                 {t('common.cancel')}
               </button>

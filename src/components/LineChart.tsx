@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import * as d3 from 'd3';
+import { useTheme } from '../context/ThemeContext';
 
 export interface LineChartSeries<T> {
   id: string | number;
@@ -59,6 +60,9 @@ export default function LineChart<T>({
   const [width, setWidth] = useState(0);
   const [tooltip, setTooltip] = useState<TooltipState | null>(null);
   const [hoveredSeriesId, setHoveredSeriesId] = useState<string | null>(null);
+  const { theme } = useTheme();
+  const axisStroke = theme === 'dark' ? '#4b5563' : '#e5e7eb';
+  const axisText = theme === 'dark' ? '#9ca3af' : '#6b7280';
 
   const isMultiSeries = series !== undefined;
   // Memoized so hover-only re-renders (tooltip/hoveredSeriesId state changes handled by the
@@ -129,21 +133,21 @@ export default function LineChart<T>({
     g.append('g')
       .attr('transform', `translate(0,${innerHeight})`)
       .call(d3.axisBottom(x).tickFormat((id) => labelById.get(id) ?? ''))
-      .call((sel) => sel.select('.domain').attr('stroke', '#e5e7eb'))
+      .call((sel) => sel.select('.domain').attr('stroke', axisStroke))
       .selectAll('text')
       .attr('font-size', '11px')
-      .attr('fill', '#6b7280')
+      .attr('fill', axisText)
       .attr('transform', 'rotate(-35)')
       .style('text-anchor', 'end');
 
-    g.selectAll('.tick line').attr('stroke', '#e5e7eb');
+    g.selectAll('.tick line').attr('stroke', axisStroke);
 
     g.append('g')
       .call(d3.axisLeft(y).ticks(5).tickFormat((v) => formatValue(Number(v))))
       .call((sel) => sel.select('.domain').remove())
       .selectAll('text')
       .attr('font-size', '11px')
-      .attr('fill', '#6b7280');
+      .attr('fill', axisText);
 
     const line = d3
       .line<T>()
@@ -202,7 +206,7 @@ export default function LineChart<T>({
         })
         .on('click', () => s.onClick?.());
     });
-  }, [resolvedSeries, width, formatValue, hoveredSeriesId, getId, getLabel, getValue]);
+  }, [resolvedSeries, width, formatValue, hoveredSeriesId, getId, getLabel, getValue, axisStroke, axisText]);
 
   return (
     <div>
@@ -210,7 +214,7 @@ export default function LineChart<T>({
         <svg ref={svgRef} width="100%" height={CHART_HEIGHT} />
         {tooltip && (
           <div
-            className="pointer-events-none absolute z-10 rounded-lg bg-gray-800 px-3 py-2 text-xs text-white shadow-md"
+            className="pointer-events-none absolute z-10 rounded-lg bg-gray-800 dark:bg-gray-700 px-3 py-2 text-xs text-white shadow-md"
             style={{ left: tooltip.x + 12, top: tooltip.y - 12 }}
           >
             {isMultiSeries && <p className="font-semibold">{tooltip.seriesLabel}</p>}
@@ -230,11 +234,11 @@ export default function LineChart<T>({
               onMouseLeave={() => setHoveredSeriesId(null)}
               onClick={() => s.onClick?.()}
               className={`flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium transition-opacity ${
-                s.onClick ? 'cursor-pointer hover:bg-gray-50' : 'cursor-default'
+                s.onClick ? 'cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-700' : 'cursor-default'
               } ${hoveredSeriesId !== null && hoveredSeriesId !== String(s.id) ? 'opacity-40' : 'opacity-100'}`}
             >
               <span className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ backgroundColor: s.color }} />
-              <span className="text-gray-700">{s.label}</span>
+              <span className="text-gray-700 dark:text-gray-300">{s.label}</span>
             </button>
           ))}
         </div>

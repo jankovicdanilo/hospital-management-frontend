@@ -5,7 +5,11 @@ import { getPatients } from '../api/patient';
 import { getDoctors } from '../api/doctor';
 import { getProcedures } from '../api/procedure';
 import { getErrorMessage } from '../api/apiErrors';
+import { permissions } from '../auth/permissions';
 import StatCard from '../components/StatCard';
+import DashboardCarousel from '../components/DashboardCarousel';
+import DashboardTodayAppointments from '../components/DashboardTodayAppointments';
+import DashboardQuickActions from '../components/DashboardQuickActions';
 
 export default function DashboardPage() {
   const { user } = useAuth();
@@ -29,27 +33,39 @@ export default function DashboardPage() {
       .finally(() => setLoading(false));
   }, [user]);
 
+  // A doctor whose account isn't linked to a doctor record can't have "his own" appointments
+  // resolved, so the appointment endpoint always refuses them (DOCTOR_NOT_LINKED) — skip the
+  // fetch entirely rather than showing a guaranteed error on every dashboard visit.
+  const showTodaySection =
+    permissions.canUseAppointments(user!.role) && (user!.role !== 'Doctor' || user!.doctorId != null);
+
   return (
-    <div className="mx-auto max-w-5xl px-6 py-10">
-      <div className="rounded-2xl bg-white shadow-md p-8 mb-6">
-        <p className="text-sm text-gray-500 mb-1">{t('dashboard.welcomeBack')}</p>
-        <p className="text-2xl font-semibold text-gray-800">{user!.username}</p>
-        <div className="mt-4 flex gap-6 text-sm text-gray-600">
-          <span>{t('dashboard.email')} <span className="font-medium text-gray-800">{user!.email}</span></span>
-          <span>{t('dashboard.role')} <span className="font-medium text-gray-800 capitalize">{user!.role}</span></span>
-        </div>
-      </div>
+    <div>
+      <DashboardCarousel />
 
-      {error && (
-        <div className="mb-4 rounded-lg bg-red-50 border border-red-200 px-4 py-3 text-sm text-red-700">
-          {error}
-        </div>
-      )}
+      <div className="mx-auto max-w-5xl px-6 py-10">
+        {error && (
+          <div className="mb-4 rounded-lg bg-red-50 border border-red-200 px-4 py-3 text-sm text-red-700">
+            {error}
+          </div>
+        )}
 
-      <div className="grid grid-cols-2 gap-4 sm:grid-cols-3">
-        <StatCard label={t('stats.totalPatients')} value={loading ? '—' : patientCount ?? '—'} />
-        <StatCard label={t('stats.totalDoctors')} value={loading ? '—' : doctorCount ?? '—'} />
-        <StatCard label={t('stats.totalProcedures')} value={loading ? '—' : procedureCount ?? '—'} />
+        <div className="grid grid-cols-2 gap-4 sm:grid-cols-3">
+          <StatCard label={t('stats.totalPatients')} value={loading ? '—' : patientCount ?? '—'} />
+          <StatCard label={t('stats.totalDoctors')} value={loading ? '—' : doctorCount ?? '—'} />
+          <StatCard label={t('stats.totalProcedures')} value={loading ? '—' : procedureCount ?? '—'} />
+        </div>
+
+        {showTodaySection ? (
+          <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-2">
+            <DashboardTodayAppointments />
+            <DashboardQuickActions />
+          </div>
+        ) : (
+          <div className="mt-6 max-w-md">
+            <DashboardQuickActions />
+          </div>
+        )}
       </div>
     </div>
   );

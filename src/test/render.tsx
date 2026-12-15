@@ -2,6 +2,7 @@ import { render } from '@testing-library/react';
 import type { ReactElement } from 'react';
 import { MemoryRouter } from 'react-router-dom';
 import { AuthProvider, SESSION_STORAGE_KEY } from '../context/AuthContext';
+import { ThemeProvider } from '../context/ThemeContext';
 import type { User } from '../types/auth';
 import { makeUser } from './fixtures';
 
@@ -21,7 +22,9 @@ export function renderWithAuth(ui: ReactElement, { user = makeUser(), route = '/
   }
   return render(
     <MemoryRouter initialEntries={[route]}>
-      <AuthProvider>{ui}</AuthProvider>
+      <ThemeProvider>
+        <AuthProvider>{ui}</AuthProvider>
+      </ThemeProvider>
     </MemoryRouter>,
   );
 }

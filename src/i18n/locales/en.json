@@ -64,7 +64,6 @@
   },
   "nav": {
     "appName": "Hospital Management",
-    "dashboard": "Dashboard",
     "patients": "Patients",
     "doctors": "Doctors",
     "procedures": "Procedures",
@@ -73,7 +72,9 @@
     "users": "Users",
     "logout": "Log out",
     "footer": "© {{year}} Danilo Jankovic & Aleksei Kudriavtsev",
-    "language": "Language"
+    "language": "Language",
+    "toggleTheme": "Toggle theme",
+    "menu": "Menu"
   },
   "login": {
     "signIn": "Sign In",
@@ -84,9 +85,25 @@
     "signingIn": "Signing in…"
   },
   "dashboard": {
-    "welcomeBack": "Welcome back,",
-    "email": "Email:",
-    "role": "Role:"
+    "carousel": {
+      "slide1Title": "Quality Care, Centralized",
+      "slide1Subtitle": "Manage patient records, schedules, and treatment history in one place.",
+      "slide2Title": "Your Care Team, Organized",
+      "slide2Subtitle": "Keep doctors, staff, and roles coordinated across every department.",
+      "slide3Title": "Insights at a Glance",
+      "slide3Subtitle": "Track appointments, procedures, and performance with real-time statistics.",
+      "previous": "Previous slide",
+      "next": "Next slide",
+      "goToSlide": "Go to slide {{number}}"
+    },
+    "today": {
+      "title": "Today's Appointments",
+      "subtitle": "Appointments scheduled for today.",
+      "empty": "No appointments scheduled for today."
+    },
+    "quickActions": {
+      "title": "Quick Actions"
+    }
   },
   "stats": {
     "totalPatients": "Total Patients",
@@ -315,8 +332,8 @@
   "statistics": {
     "title": "Statistics",
     "subtitle": "Clinic performance across the selected date range",
-    "from": "From (UTC)",
-    "to": "To (UTC)",
+    "from": "From",
+    "to": "To",
     "noData": "No data for the selected date range.",
     "doctorsLoadTitle": "Doctors Load",
     "doctorsLoadSubtitle": "Appointments per doctor",

@@ -208,7 +208,7 @@ export default function SearchableSelect({
       <div
         className={`flex w-full items-center justify-between gap-2 rounded-lg border px-3 py-2 text-sm focus-within:ring-2 focus-within:ring-blue-500 ${
           disabled ? 'opacity-60' : ''
-        } ${hasError ? 'border-red-400 bg-red-50' : 'border-gray-300 bg-white'}`}
+        } ${hasError ? 'border-red-400 dark:border-red-600 bg-red-50 dark:bg-red-950/40' : 'border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700'}`}
       >
         <button
           id={id}
@@ -217,7 +217,7 @@ export default function SearchableSelect({
           disabled={disabled}
           className="flex-1 truncate text-left outline-none disabled:cursor-not-allowed"
         >
-          <span className={displayLabel ? 'text-gray-800' : 'text-gray-400'}>
+          <span className="text-gray-700 dark:text-white">
             {displayLabel ?? resolvedPlaceholder}
           </span>
         </button>
@@ -227,41 +227,41 @@ export default function SearchableSelect({
               type="button"
               onClick={handleClear}
               aria-label={t('common.clearSelection')}
-              className="rounded p-0.5 text-gray-400 outline-none hover:text-gray-600 focus:ring-1 focus:ring-blue-500"
+              className="rounded p-0.5 text-gray-400 dark:text-gray-500 outline-none hover:text-gray-600 dark:hover:text-gray-300 focus:ring-1 focus:ring-blue-500"
             >
               <X className="h-3.5 w-3.5" />
             </button>
           )}
-          <ChevronDown className="h-4 w-4 text-gray-400" />
+          <ChevronDown className="h-4 w-4 text-gray-400 dark:text-gray-500" />
         </span>
       </div>
 
       {open && (
-        <div className="absolute z-20 mt-2 w-full min-w-[240px] rounded-2xl border border-gray-100 bg-white p-2 shadow-md">
+        <div className="absolute z-20 mt-2 w-full min-w-[240px] rounded-2xl border border-gray-100 dark:border-gray-700 bg-white dark:bg-gray-800 p-2 shadow-md">
           <input
             ref={inputRef}
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder={resolvedPlaceholder}
-            className="mb-2 w-full rounded-lg border border-gray-300 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-blue-500"
+            className="mb-2 w-full rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-blue-500"
           />
 
           <div className="max-h-60 overflow-y-auto">
             {query.trim().length === 0 && fetchPopularOptions ? (
               loadingPopular ? (
-                <p className="flex items-center gap-2 px-2 py-1.5 text-sm text-gray-500">
+                <p className="flex items-center gap-2 px-2 py-1.5 text-sm text-gray-500 dark:text-gray-400">
                   <Loader2 className="h-3.5 w-3.5 animate-spin" /> {t('common.loading')}
                 </p>
               ) : popularError ? (
-                <p className="px-2 py-1.5 text-sm text-red-600">{popularError}</p>
+                <p className="px-2 py-1.5 text-sm text-red-600 dark:text-red-400">{popularError}</p>
               ) : popularOptions.length === 0 ? (
-                <p className="px-2 py-1.5 text-sm text-gray-400">
+                <p className="px-2 py-1.5 text-sm text-gray-400 dark:text-gray-500">
                   {emptyPopularMessage ?? t('common.noResultsFound')}
                 </p>
               ) : (
                 <>
-                  <p className="px-2 pb-1 text-xs font-medium uppercase tracking-wide text-gray-400">
+                  <p className="px-2 pb-1 text-xs font-medium uppercase tracking-wide text-gray-400 dark:text-gray-500">
                     {popularLabel ?? t('searchableSelect.mostBooked')}
                   </p>
                   {popularOptions.map((option) => (
@@ -269,7 +269,7 @@ export default function SearchableSelect({
                       key={option.id}
                       type="button"
                       onClick={() => handleSelect(option)}
-                      className="block w-full truncate rounded-lg px-2 py-1.5 text-left text-sm text-gray-700 hover:bg-gray-50"
+                      className="block w-full truncate rounded-lg px-2 py-1.5 text-left text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700"
                     >
                       {option.label}
                     </button>
@@ -277,24 +277,24 @@ export default function SearchableSelect({
                 </>
               )
             ) : query.trim().length < MIN_SEARCH_LENGTH ? (
-              <p className="px-2 py-1.5 text-sm text-gray-400">
+              <p className="px-2 py-1.5 text-sm text-gray-400 dark:text-gray-500">
                 {t('searchableSelect.minChars', { count: MIN_SEARCH_LENGTH })}
               </p>
             ) : loading ? (
-              <p className="flex items-center gap-2 px-2 py-1.5 text-sm text-gray-500">
+              <p className="flex items-center gap-2 px-2 py-1.5 text-sm text-gray-500 dark:text-gray-400">
                 <Loader2 className="h-3.5 w-3.5 animate-spin" /> {t('searchableSelect.searching')}
               </p>
             ) : error ? (
-              <p className="px-2 py-1.5 text-sm text-red-600">{error}</p>
+              <p className="px-2 py-1.5 text-sm text-red-600 dark:text-red-400">{error}</p>
             ) : options.length === 0 ? (
-              <p className="px-2 py-1.5 text-sm text-gray-400">{t('common.noResultsFound')}</p>
+              <p className="px-2 py-1.5 text-sm text-gray-400 dark:text-gray-500">{t('common.noResultsFound')}</p>
             ) : (
               options.map((option) => (
                 <button
                   key={option.id}
                   type="button"
                   onClick={() => handleSelect(option)}
-                  className="block w-full truncate rounded-lg px-2 py-1.5 text-left text-sm text-gray-700 hover:bg-gray-50"
+                  className="block w-full truncate rounded-lg px-2 py-1.5 text-left text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700"
                 >
                   {option.label}
                 </button>
