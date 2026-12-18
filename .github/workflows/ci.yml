@@ -54,9 +54,8 @@ jobs:
       - name: Lint
         run: npm run lint
 
-      # Remove --passWithNoTests once the project has tests, so an empty test run fails
       - name: Test
-        run: npm run --if-present test -- --passWithNoTests
+        run: npm run test
 
       - name: Type check and build
         run: npm run build

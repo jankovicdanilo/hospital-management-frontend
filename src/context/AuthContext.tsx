@@ -11,7 +11,7 @@ interface AuthContextValue {
 
 const AuthContext = createContext<AuthContextValue | null>(null);
 
-const SESSION_STORAGE_KEY = 'hospital_session';
+export const SESSION_STORAGE_KEY = 'hospital_session';
 const ROLES: Role[] = ['Admin', 'Manager', 'Doctor'];
 
 function isUser(data: unknown): data is User {

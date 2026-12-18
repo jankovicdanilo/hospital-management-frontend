@@ -6,13 +6,18 @@ import type {
   ProcedureUpdateRequestDto,
   ProcedureUpdateResponseDto,
 } from '../types/procedure';
-import { throwApiError, authHeaders } from './apiErrors';
+import { throwApiError, authHeaders, requireBaseUrl } from './apiErrors';
 
-const QUERY_BASE_URL = import.meta.env.VITE_QUERY_SERVICE_SERVICE_URL as string;
-const COMMAND_BASE_URL = import.meta.env.VITE_COMMAND_SERVICE_SERVICE_URL as string;
+function queryBaseUrl(): string {
+  return requireBaseUrl(import.meta.env.VITE_QUERY_SERVICE_SERVICE_URL, 'VITE_QUERY_SERVICE_SERVICE_URL');
+}
+
+function commandBaseUrl(): string {
+  return requireBaseUrl(import.meta.env.VITE_COMMAND_SERVICE_SERVICE_URL, 'VITE_COMMAND_SERVICE_SERVICE_URL');
+}
 
 export async function getProcedures(pageNumber: number, pageSize: number, token: string): Promise<{ items: ProcedureListDto[]; totalCount: number }> {
-  const response = await fetch(`${QUERY_BASE_URL}/api/procedure?pageNumber=${pageNumber}&pageSize=${pageSize}`, {
+  const response = await fetch(`${queryBaseUrl()}/api/procedure?pageNumber=${pageNumber}&pageSize=${pageSize}`, {
     headers: authHeaders(token),
   });
 
@@ -27,7 +32,7 @@ export async function getProcedureById(
   id: number,
   token: string,
 ): Promise<ProcedureResponseDto> {
-  const response = await fetch(`${QUERY_BASE_URL}/api/procedure/${id}`, {
+  const response = await fetch(`${queryBaseUrl()}/api/procedure/${id}`, {
     headers: authHeaders(token),
   });
 
@@ -42,7 +47,7 @@ export async function createProcedure(
   data: ProcedureCreateRequestDto,
   token: string,
 ): Promise<ProcedureCreateResponseDto> {
-  const response = await fetch(`${COMMAND_BASE_URL}/api/procedure`, {
+  const response = await fetch(`${commandBaseUrl()}/api/procedure`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', ...authHeaders(token) },
     body: JSON.stringify(data),
@@ -60,7 +65,7 @@ export async function updateProcedure(
   data: ProcedureUpdateRequestDto,
   token: string,
 ): Promise<ProcedureUpdateResponseDto> {
-  const response = await fetch(`${COMMAND_BASE_URL}/api/procedure/${id}`, {
+  const response = await fetch(`${commandBaseUrl()}/api/procedure/${id}`, {
     method: 'PUT',
     headers: { 'Content-Type': 'application/json', ...authHeaders(token) },
     body: JSON.stringify(data),
@@ -74,7 +79,7 @@ export async function updateProcedure(
 }
 
 export async function deleteProcedure(id: number, token: string): Promise<void> {
-  const response = await fetch(`${COMMAND_BASE_URL}/api/procedure/${id}`, {
+  const response = await fetch(`${commandBaseUrl()}/api/procedure/${id}`, {
     method: 'DELETE',
     headers: authHeaders(token),
   });

@@ -6,10 +6,15 @@ import type {
   PatientUpdateRequestDto,
   PatientUpdateResponseDto,
 } from '../types/patient';
-import { throwApiError, authHeaders } from './apiErrors';
+import { throwApiError, authHeaders, requireBaseUrl } from './apiErrors';
 
-const QUERY_BASE_URL = import.meta.env.VITE_QUERY_SERVICE_SERVICE_URL as string;
-const COMMAND_BASE_URL = import.meta.env.VITE_COMMAND_SERVICE_SERVICE_URL as string;
+function queryBaseUrl(): string {
+  return requireBaseUrl(import.meta.env.VITE_QUERY_SERVICE_SERVICE_URL, 'VITE_QUERY_SERVICE_SERVICE_URL');
+}
+
+function commandBaseUrl(): string {
+  return requireBaseUrl(import.meta.env.VITE_COMMAND_SERVICE_SERVICE_URL, 'VITE_COMMAND_SERVICE_SERVICE_URL');
+}
 
 export async function getPatients(
   pageNumber: number,
@@ -19,7 +24,7 @@ export async function getPatients(
 ): Promise<{ items: PatientListDto[]; totalCount: number }> {
   const searchParam = search ? `&search=${encodeURIComponent(search)}` : '';
   const response = await fetch(
-    `${QUERY_BASE_URL}/api/patient?pageNumber=${pageNumber}&pageSize=${pageSize}${searchParam}`,
+    `${queryBaseUrl()}/api/patient?pageNumber=${pageNumber}&pageSize=${pageSize}${searchParam}`,
     { headers: authHeaders(token) },
   );
 
@@ -31,7 +36,7 @@ export async function getPatients(
 }
 
 export async function getPopularPatients(count: number, token: string): Promise<PatientListDto[]> {
-  const response = await fetch(`${QUERY_BASE_URL}/api/patient/popular?count=${count}`, {
+  const response = await fetch(`${queryBaseUrl()}/api/patient/popular?count=${count}`, {
     headers: authHeaders(token),
   });
 
@@ -43,7 +48,7 @@ export async function getPopularPatients(count: number, token: string): Promise<
 }
 
 export async function getPatientById(id: number, token: string): Promise<PatientGetByIdDto> {
-  const response = await fetch(`${QUERY_BASE_URL}/api/patient/${id}`, {
+  const response = await fetch(`${queryBaseUrl()}/api/patient/${id}`, {
     headers: authHeaders(token),
   });
 
@@ -58,7 +63,7 @@ export async function createPatient(
   data: PatientCreateRequestDto,
   token: string,
 ): Promise<PatientCreateResponseDto> {
-  const response = await fetch(`${COMMAND_BASE_URL}/api/patient`, {
+  const response = await fetch(`${commandBaseUrl()}/api/patient`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', ...authHeaders(token) },
     body: JSON.stringify(data),
@@ -75,7 +80,7 @@ export async function updatePatient(
   data: PatientUpdateRequestDto,
   token: string,
 ): Promise<PatientUpdateResponseDto> {
-  const response = await fetch(`${COMMAND_BASE_URL}/api/patient`, {
+  const response = await fetch(`${commandBaseUrl()}/api/patient`, {
     method: 'PUT',
     headers: { 'Content-Type': 'application/json', ...authHeaders(token) },
     body: JSON.stringify(data),
@@ -89,7 +94,7 @@ export async function updatePatient(
 }
 
 export async function deletePatient(id: number, token: string): Promise<void> {
-  const response = await fetch(`${COMMAND_BASE_URL}/api/patient/${id}`, {
+  const response = await fetch(`${commandBaseUrl()}/api/patient/${id}`, {
     method: 'DELETE',
     headers: authHeaders(token),
   });

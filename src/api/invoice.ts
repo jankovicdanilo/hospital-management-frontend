@@ -1,6 +1,8 @@
-import { throwApiError, authHeaders } from './apiErrors';
+import { throwApiError, authHeaders, requireBaseUrl } from './apiErrors';
 
-const INVOICE_BASE_URL = import.meta.env.VITE_INVOICE_SERVICE_URL as string;
+function baseUrl(): string {
+  return requireBaseUrl(import.meta.env.VITE_INVOICE_SERVICE_URL, 'VITE_INVOICE_SERVICE_URL');
+}
 
 export type InvoiceFormat = 'pdf' | 'docx';
 
@@ -12,7 +14,7 @@ export async function downloadInvoice(
   utcOffsetMinutes: number,
 ): Promise<Blob> {
   const response = await fetch(
-    `${INVOICE_BASE_URL}/api/billing/${appointmentId}?format=${format}&language=${language}&utcOffsetMinutes=${utcOffsetMinutes}`,
+    `${baseUrl()}/api/billing/${appointmentId}?format=${format}&language=${language}&utcOffsetMinutes=${utcOffsetMinutes}`,
     { headers: authHeaders(token) },
   );
 

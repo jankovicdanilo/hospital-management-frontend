@@ -59,6 +59,14 @@ export function authHeaders(token: string): HeadersInit {
     return { Authorization: `Bearer ${token}` };
 }
 
+/** Guards against building a fetch URL like "undefined/api/..." when a VITE_* service URL is missing. */
+export function requireBaseUrl(value: string | undefined, name: string): string {
+    if (!value) {
+        throw new Error(`Missing required environment variable ${name}.`);
+    }
+    return value;
+}
+
 /** Turns a caught error into a message safe to show a user, in place of raw browser/JS text. */
 export function getErrorMessage(err: unknown): string {
     if (err instanceof TypeError && err.message === 'Failed to fetch') {
