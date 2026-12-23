@@ -11,7 +11,7 @@ import type { BadgeColor } from '../components/Badge';
 import DataTable from '../components/DataTable';
 import Badge from '../components/Badge';
 import StatCard from '../components/StatCard';
-import { useDebouncedSearch } from '../hooks/useDebouncedSearch';
+import { useListState } from '../hooks/useListState';
 import { translateRole } from '../utils/i18nLabels';
 
 const ROLE_BADGE_COLOR: Record<Role, BadgeColor> = {
@@ -32,13 +32,10 @@ export default function UsersPage() {
   const [error, setError] = useState('');
   const [pendingDelete, setPendingDelete] = useState<UserDto | null>(null);
   const [deleting, setDeleting] = useState(false);
-  const [pageNumber, setPageNumber] = useState(1);
+  const { pageNumber, setPageNumber, searchInput, setSearchInput, search, listState } = useListState();
   const [notice, setNotice] = useState(
     Boolean((location.state as { appliesNextLogin?: boolean } | null)?.appliesNextLogin),
   );
-  const { searchInput, setSearchInput, search } = useDebouncedSearch({
-    onChange: () => setPageNumber(1),
-  });
 
   const loadUsers = useCallback(async () => {
     setLoading(true);
@@ -73,6 +70,13 @@ export default function UsersPage() {
     [filteredUsers, pageNumber],
   );
 
+  useEffect(() => {
+    // The page no longer exists (e.g. its last row was deleted) — go to the last one that does.
+    if (!loading && !error && pagedUsers.length === 0 && pageNumber > 1) {
+      setPageNumber(Math.max(1, Math.ceil(totalCount / PAGE_SIZE)));
+    }
+  }, [loading, error, pagedUsers, pageNumber, setPageNumber, totalCount]);
+
   async function handleConfirmDelete() {
     if (!pendingDelete) {
       return;
@@ -101,6 +105,7 @@ export default function UsersPage() {
         </div>
         <Link
           to="/users/new"
+          state={listState}
           className="rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700 transition-colors"
         >
           {t('users.addUser')}
@@ -179,6 +184,7 @@ export default function UsersPage() {
           <>
             <Link
               to={`/users/${u.id}/edit`}
+              state={listState}
               className="rounded-lg border border-gray-300 dark:border-gray-600 px-3 py-1.5 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors"
             >
               {t('common.edit')}

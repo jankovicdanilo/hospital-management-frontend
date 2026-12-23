@@ -11,7 +11,7 @@ import DataTable from '../components/DataTable';
 import Avatar from '../components/Avatar';
 import Badge from '../components/Badge';
 import StatCard from '../components/StatCard';
-import { useDebouncedSearch } from '../hooks/useDebouncedSearch';
+import { useListState } from '../hooks/useListState';
 
 export default function DoctorsPage() {
   const { user } = useAuth();
@@ -22,12 +22,9 @@ export default function DoctorsPage() {
   const [error, setError] = useState('');
   const [pendingDelete, setPendingDelete] = useState<DoctorResponseDto | null>(null);
   const [deleting, setDeleting] = useState(false);
-  const [pageNumber, setPageNumber] = useState(1);
+  const { pageNumber, setPageNumber, searchInput, setSearchInput, search, listState } = useListState();
   const pageSize = 5;
   const [totalCount, setTotalCount] = useState(0);
-  const { searchInput, setSearchInput, search } = useDebouncedSearch({
-    onChange: () => setPageNumber(1),
-  });
 
   const loadDoctors = useCallback(async () => {
     setLoading(true);
@@ -36,12 +33,16 @@ export default function DoctorsPage() {
       const data = await getDoctors(pageNumber, pageSize, user!.token, search || undefined);
       setDoctors(data.items);
       setTotalCount(data.totalCount);
+      if (data.items.length === 0 && pageNumber > 1) {
+        // The page no longer exists (e.g. its last row was deleted) — go to the last one that does.
+        setPageNumber(Math.max(1, Math.min(pageNumber - 1, Math.ceil(data.totalCount / pageSize))));
+      }
     } catch (err) {
       setError(getErrorMessage(err));
     } finally {
       setLoading(false);
     }
-  }, [user, pageNumber, search]);
+  }, [user, pageNumber, setPageNumber, search]);
 
   useEffect(() => {
     void loadDoctors();
@@ -75,6 +76,7 @@ export default function DoctorsPage() {
         {canManage && (
           <Link
             to="/doctors/new"
+            state={listState}
             className="rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700 transition-colors"
           >
             {t('doctors.addDoctor')}
@@ -142,12 +144,12 @@ export default function DoctorsPage() {
           emptyMessage={t('doctors.noDoctorsFound')}
           actions={(d) => (
               <>
-                <Link to={`/doctors/${d.id}`} className="rounded-lg border border-gray-300 dark:border-gray-600 px-3 py-1.5 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">
+                <Link to={`/doctors/${d.id}`} state={listState} className="rounded-lg border border-gray-300 dark:border-gray-600 px-3 py-1.5 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">
                   {t('common.view')}
                 </Link>
                 {canManage && (
                   <>
-                    <Link to={`/doctors/${d.id}/edit`} className="rounded-lg border border-gray-300 dark:border-gray-600 px-3 py-1.5 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">
+                    <Link to={`/doctors/${d.id}/edit`} state={listState} className="rounded-lg border border-gray-300 dark:border-gray-600 px-3 py-1.5 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">
                       {t('common.edit')}
                     </Link>
                     <button type="button" onClick={() => setPendingDelete(d)} className="rounded-lg border border-red-200 dark:border-red-800 px-3 py-1.5 text-sm font-medium text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/40 transition-colors">

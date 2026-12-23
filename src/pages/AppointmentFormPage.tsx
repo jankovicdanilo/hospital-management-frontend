@@ -294,7 +294,9 @@ export default function AppointmentFormPage() {
           return;
         }
 
-        const slots = results
+        // Kept as the API's individual slots so each one is offered as its own start time;
+        // they're only merged when checking that a custom duration fits (see validate).
+        let slots: SlotInterval[] = results
           .flat()
           .map((s) => ({
             start: new Date(Math.max(new Date(s.start).getTime(), localStart.getTime())),
@@ -302,19 +304,19 @@ export default function AppointmentFormPage() {
           }))
           .filter((s) => s.start.getTime() < s.end.getTime());
 
-        let merged = mergeFreeIntervals(slots);
         if (
           originalSlot &&
           Number(form.doctorId) === originalDoctorId &&
           form.date === originalDate &&
-          !merged.some((s) => s.start.getTime() === originalSlot.start.getTime())
+          !slots.some((s) => s.start.getTime() === originalSlot.start.getTime())
         ) {
-          merged = mergeFreeIntervals([...merged, originalSlot]);
+          slots = [...slots, originalSlot];
         }
+        slots.sort((a, b) => a.start.getTime() - b.start.getTime());
 
-        setFreeSlots(merged);
+        setFreeSlots(slots);
         setSelectedSlot((prev) =>
-          prev && merged.some((s) => s.start.getTime() === prev.start.getTime()) ? prev : null,
+          prev && slots.some((s) => s.start.getTime() === prev.start.getTime()) ? prev : null,
         );
       })
       .catch((err) => {
@@ -434,7 +436,7 @@ export default function AppointmentFormPage() {
         }
 
         if (!errors.duration) {
-          const fits = freeSlots.some(
+          const fits = mergeFreeIntervals(freeSlots).some(
             (iv) => iv.start.getTime() <= start.getTime() && end.getTime() <= iv.end.getTime(),
           );
           if (!fits) {

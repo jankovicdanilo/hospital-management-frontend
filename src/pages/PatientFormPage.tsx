@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import type { FormEvent } from 'react';
-import { Link, useNavigate, useParams } from 'react-router-dom';
+import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '../context/AuthContext';
 import { createPatient, getPatientById, updatePatient } from '../api/patient';
@@ -23,6 +23,7 @@ export default function PatientFormPage() {
   const isEdit = Boolean(id);
   const { user } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
   const { t } = useTranslation();
 
   const [form, setForm] = useState<FormState>(emptyForm);
@@ -118,7 +119,7 @@ export default function PatientFormPage() {
         await createPatient(payload, user!.token);
       }
 
-      navigate('/patients', { replace: true });
+      navigate('/patients', { replace: true, state: isEdit ? location.state : undefined });
     } catch (err) {
       if (err instanceof ApiError && err.errors) {
         const mapped: FormErrors = {};
@@ -252,6 +253,7 @@ export default function PatientFormPage() {
             <div className="flex justify-end gap-3">
               <Link
                 to="/patients"
+                state={location.state}
                 className="rounded-lg border border-gray-300 dark:border-gray-600 px-4 py-2 text-sm font-semibold text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors"
               >
                 {t('common.cancel')}
