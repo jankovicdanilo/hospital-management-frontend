@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { Link, useNavigate, useParams } from 'react-router-dom';
+import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { Loader2 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '../context/AuthContext';
@@ -44,6 +44,7 @@ export default function PatientDetailPage() {
   const patientId = Number(id);
   const { user } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
   const { t, i18n } = useTranslation();
 
   const [patient, setPatient] = useState<PatientGetByIdDto | null>(null);
@@ -139,7 +140,7 @@ export default function PatientDetailPage() {
   return (
     <div className="mx-auto max-w-3xl px-6 py-10">
       <div className="mb-6">
-        <Link to="/patients" className="text-sm font-medium text-blue-600 hover:text-blue-700">
+        <Link to="/patients" state={location.state} className="text-sm font-medium text-blue-600 hover:text-blue-700">
           ← {t('patientDetail.backToPatients')}
         </Link>
       </div>

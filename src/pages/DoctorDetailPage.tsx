@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import type { FormEvent } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useLocation, useParams } from 'react-router-dom';
 import { Trans, useTranslation } from 'react-i18next';
 import { useAuth } from '../context/AuthContext';
 import { getDoctorById } from '../api/doctor';
@@ -20,6 +20,12 @@ import { translateDayOfWeek } from '../utils/i18nLabels';
 import { localScheduleToUtc, utcScheduleToLocal } from '../utils/appointmentDateTime';
 
 const WEEKDAYS: DayOfWeek[] = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'];
+
+/** The clinic's working hours (clinic-local) that every doctor schedule must stay within. */
+const CLINIC_OPEN_HOUR = 8;
+const CLINIC_CLOSE_HOUR = 20;
+const START_HOUR_RANGE = { min: CLINIC_OPEN_HOUR, max: CLINIC_CLOSE_HOUR - 1 };
+const END_HOUR_RANGE = { min: CLINIC_OPEN_HOUR + 1, max: CLINIC_CLOSE_HOUR };
 
 interface ScheduleFormState {
   startHour: string;
@@ -44,6 +50,7 @@ function formatHour(hour: number): string {
 
 export default function DoctorDetailPage() {
   const { id } = useParams();
+  const location = useLocation();
   const doctorId = Number(id);
   const { user } = useAuth();
   const { t } = useTranslation();
@@ -121,14 +128,14 @@ export default function DoctorDetailPage() {
 
     if (!form.startHour.trim() || Number.isNaN(start)) {
       errors.startHour = t('doctorDetail.startHourRequired');
-    } else if (start < 0 || start > 23) {
-      errors.startHour = t('doctorDetail.startHourRange');
+    } else if (start < START_HOUR_RANGE.min || start > START_HOUR_RANGE.max) {
+      errors.startHour = t('doctorDetail.startHourRange', START_HOUR_RANGE);
     }
 
     if (!form.endHour.trim() || Number.isNaN(end)) {
       errors.endHour = t('doctorDetail.endHourRequired');
-    } else if (end < 1 || end > 24) {
-      errors.endHour = t('doctorDetail.endHourRange');
+    } else if (end < END_HOUR_RANGE.min || end > END_HOUR_RANGE.max) {
+      errors.endHour = t('doctorDetail.endHourRange', END_HOUR_RANGE);
     }
 
     if (!errors.startHour && !errors.endHour) {
@@ -223,7 +230,7 @@ export default function DoctorDetailPage() {
   return (
     <div className="mx-auto max-w-3xl px-6 py-10">
       <div className="mb-6">
-        <Link to="/doctors" className="text-sm font-medium text-blue-600 hover:text-blue-700">
+        <Link to="/doctors" state={location.state} className="text-sm font-medium text-blue-600 hover:text-blue-700">
           ← {t('doctorDetail.backToDoctors')}
         </Link>
       </div>
@@ -347,8 +354,8 @@ export default function DoctorDetailPage() {
                             <input
                               id={`start-${day}`}
                               type="number"
-                              min={0}
-                              max={23}
+                              min={START_HOUR_RANGE.min}
+                              max={START_HOUR_RANGE.max}
                               value={form.startHour}
                               onChange={(e) =>
                                 setForm((prev) => ({ ...prev, startHour: e.target.value }))
@@ -374,8 +381,8 @@ export default function DoctorDetailPage() {
                             <input
                               id={`end-${day}`}
                               type="number"
-                              min={1}
-                              max={24}
+                              min={END_HOUR_RANGE.min}
+                              max={END_HOUR_RANGE.max}
                               value={form.endHour}
                               onChange={(e) =>
                                 setForm((prev) => ({ ...prev, endHour: e.target.value }))

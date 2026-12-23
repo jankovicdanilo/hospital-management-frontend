@@ -9,6 +9,7 @@ import type { ProcedureListDto } from '../types/procedure';
 import DataTable from '../components/DataTable';
 import Badge from '../components/Badge';
 import StatCard from '../components/StatCard';
+import { useListState } from '../hooks/useListState';
 import { formatCurrency as formatPrice } from '../utils/currency';
 
 function priceTier(price: number): { key: 'tierStandard' | 'tierElevated' | 'tierPremium'; color: 'green' | 'amber' | 'red' } {
@@ -30,7 +31,7 @@ export default function ProceduresPage() {
   const [error, setError] = useState('');
   const [pendingDelete, setPendingDelete] = useState<ProcedureListDto | null>(null);
   const [deleting, setDeleting] = useState(false);
-  const [pageNumber, setPageNumber] = useState(1);
+  const { pageNumber, setPageNumber, listState } = useListState();
   const pageSize = 5;
   const [totalCount, setTotalCount] = useState(0);
 
@@ -41,12 +42,16 @@ export default function ProceduresPage() {
       const data = await getProcedures(pageNumber, pageSize, user!.token);
       setProcedures(data.items);
       setTotalCount(data.totalCount);
+      if (data.items.length === 0 && pageNumber > 1) {
+        // The page no longer exists (e.g. its last row was deleted) — go to the last one that does.
+        setPageNumber(Math.max(1, Math.min(pageNumber - 1, Math.ceil(data.totalCount / pageSize))));
+      }
     } catch (err) {
       setError(getErrorMessage(err));
     } finally {
       setLoading(false);
     }
-  }, [user, pageNumber]);
+  }, [user, pageNumber, setPageNumber]);
 
   useEffect(() => {
     void loadProcedures();
@@ -80,6 +85,7 @@ export default function ProceduresPage() {
         {canManage && (
           <Link
             to="/procedures/new"
+            state={listState}
             className="rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700 transition-colors"
           >
             {t('procedures.addProcedure')}
@@ -129,7 +135,7 @@ export default function ProceduresPage() {
             canManage
               ? (p) => (
                   <>
-                    <Link to={`/procedures/${p.id}/edit`} className="rounded-lg border border-gray-300 dark:border-gray-600 px-3 py-1.5 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">
+                    <Link to={`/procedures/${p.id}/edit`} state={listState} className="rounded-lg border border-gray-300 dark:border-gray-600 px-3 py-1.5 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">
                       {t('common.edit')}
                     </Link>
                     <button type="button" onClick={() => setPendingDelete(p)} className="rounded-lg border border-red-200 dark:border-red-800 px-3 py-1.5 text-sm font-medium text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/40 transition-colors">

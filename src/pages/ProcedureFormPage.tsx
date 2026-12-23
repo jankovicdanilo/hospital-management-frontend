@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import type { FormEvent } from 'react';
-import { Link, useNavigate, useParams } from 'react-router-dom';
+import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '../context/AuthContext';
 import { createProcedure, getProcedureById, updateProcedure } from '../api/procedure';
@@ -20,6 +20,7 @@ export default function ProcedureFormPage() {
   const isEdit = Boolean(id);
   const { user } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
   const { t } = useTranslation();
 
   const [form, setForm] = useState<FormState>(emptyForm);
@@ -106,7 +107,7 @@ export default function ProcedureFormPage() {
         await createProcedure(payload, user!.token);
       }
 
-      navigate('/procedures', { replace: true });
+      navigate('/procedures', { replace: true, state: isEdit ? location.state : undefined });
     } catch (err) {
       if (err instanceof ApiError && err.errors) {
         const mapped: FormErrors = {};
@@ -183,6 +184,7 @@ export default function ProcedureFormPage() {
             <div className="flex justify-end gap-3">
               <Link
                 to="/procedures"
+                state={location.state}
                 className="rounded-lg border border-gray-300 dark:border-gray-600 px-4 py-2 text-sm font-semibold text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors"
               >
                 {t('common.cancel')}

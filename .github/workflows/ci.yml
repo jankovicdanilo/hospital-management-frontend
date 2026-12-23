@@ -18,6 +18,9 @@ jobs:
   build-and-test:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    permissions:
+      contents: read
+      checks: write
     env:
       VITE_AUTH_SERVICE_URL: ${{ vars.VITE_AUTH_SERVICE_URL }}
       VITE_QUERY_SERVICE_SERVICE_URL: ${{ vars.VITE_QUERY_SERVICE_SERVICE_URL }}
@@ -25,6 +28,7 @@ jobs:
       VITE_APPOINTMENT_SERVICE_URL: ${{ vars.VITE_APPOINTMENT_SERVICE_URL }}
       VITE_INVOICE_SERVICE_URL: ${{ vars.VITE_INVOICE_SERVICE_URL }}
       VITE_STATISTICS_SERVICE_URL: ${{ vars.VITE_STATISTICS_SERVICE_URL }}
+      VITE_CLINIC_TIME_ZONE: ${{ vars.VITE_CLINIC_TIME_ZONE }}
 
     steps:
       - name: Check out the code
@@ -39,11 +43,12 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Check that the six API addresses are set
+      - name: Check that the API addresses and clinic time zone are set
         run: |
           missing=0
           for v in VITE_AUTH_SERVICE_URL VITE_QUERY_SERVICE_SERVICE_URL VITE_COMMAND_SERVICE_SERVICE_URL \
-                   VITE_APPOINTMENT_SERVICE_URL VITE_INVOICE_SERVICE_URL VITE_STATISTICS_SERVICE_URL; do
+                   VITE_APPOINTMENT_SERVICE_URL VITE_INVOICE_SERVICE_URL VITE_STATISTICS_SERVICE_URL \
+                   VITE_CLINIC_TIME_ZONE; do
             if [ -z "${!v}" ]; then
               echo "::error::The repository variable $v is not set"
               missing=1
@@ -55,7 +60,29 @@ jobs:
         run: npm run lint
 
       - name: Test
-        run: npm run test
+        run: >-
+          npm run test --
+          --reporter=default
+          --reporter=github-actions
+          --reporter=junit
+          --outputFile.junit=test-results/junit.xml
+
+      - name: Publish unit test report
+        if: always()
+        continue-on-error: true
+        uses: dorny/test-reporter@v1
+        with:
+          name: Unit tests
+          path: test-results/*.xml
+          reporter: java-junit
+
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-results
+          path: test-results
+          if-no-files-found: ignore
 
       - name: Type check and build
         run: npm run build

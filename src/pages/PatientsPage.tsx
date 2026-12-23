@@ -10,7 +10,7 @@ import type { PatientListDto } from '../types/patient';
 import DataTable from '../components/DataTable';
 import Avatar from '../components/Avatar';
 import StatCard from '../components/StatCard';
-import { useDebouncedSearch } from '../hooks/useDebouncedSearch';
+import { useListState } from '../hooks/useListState';
 
 function formatDate(dateOnly: string): string {
   const [year, month, day] = dateOnly.split('-').map(Number);
@@ -31,12 +31,9 @@ export default function PatientsPage() {
   const [error, setError] = useState('');
   const [pendingDelete, setPendingDelete] = useState<PatientListDto | null>(null);
   const [deleting, setDeleting] = useState(false);
-  const [pageNumber, setPageNumber] = useState(1);
+  const { pageNumber, setPageNumber, searchInput, setSearchInput, search, listState } = useListState();
   const pageSize = 5;
   const [totalCount, setTotalCount] = useState(0);
-  const { searchInput, setSearchInput, search } = useDebouncedSearch({
-    onChange: () => setPageNumber(1),
-  });
 
   const loadPatients = useCallback(async () => {
     setLoading(true);
@@ -44,13 +41,17 @@ export default function PatientsPage() {
     try {
       const data = await getPatients(pageNumber, pageSize, user!.token, search || undefined);
       setPatients(data.items);
-      setTotalCount((data.totalCount))
+      setTotalCount(data.totalCount);
+      if (data.items.length === 0 && pageNumber > 1) {
+        // The page no longer exists (e.g. its last row was deleted) — go to the last one that does.
+        setPageNumber(Math.max(1, Math.min(pageNumber - 1, Math.ceil(data.totalCount / pageSize))));
+      }
     } catch (err) {
       setError(getErrorMessage(err));
     } finally {
       setLoading(false);
     }
-  }, [user, pageNumber, search]);
+  }, [user, pageNumber, setPageNumber, search]);
 
   useEffect(() => {
     void loadPatients();
@@ -83,6 +84,7 @@ export default function PatientsPage() {
         </div>
         <Link
           to="/patients/new"
+          state={listState}
           className="rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700 transition-colors"
         >
           {t('patients.addPatient')}
@@ -146,11 +148,11 @@ export default function PatientsPage() {
           actions={(p) => (
               <>
                 {canViewHistory && (
-                  <Link to={`/patients/${p.id}/history`} className="rounded-lg border border-gray-300 dark:border-gray-600 px-3 py-1.5 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">
+                  <Link to={`/patients/${p.id}/history`} state={listState} className="rounded-lg border border-gray-300 dark:border-gray-600 px-3 py-1.5 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">
                     {t('patients.history')}
                   </Link>
                 )}
-                <Link to={`/patients/${p.id}/edit`} className="rounded-lg border border-gray-300 dark:border-gray-600 px-3 py-1.5 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">
+                <Link to={`/patients/${p.id}/edit`} state={listState} className="rounded-lg border border-gray-300 dark:border-gray-600 px-3 py-1.5 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">
                   {t('common.edit')}
                 </Link>
                 <button type="button" onClick={() => setPendingDelete(p)} className="rounded-lg border border-red-200 dark:border-red-800 px-3 py-1.5 text-sm font-medium text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/40 transition-colors">

@@ -6,8 +6,10 @@ const DEFAULT_DEBOUNCE_MS = 300;
 interface UseDebouncedSearchOptions {
   minLength?: number;
   debounceMs?: number;
+  /** Search to start with, e.g. when returning to a list that was already filtered. */
+  initialSearch?: string;
   /**
-   * Called synchronously in the same debounce tick that updates `search`, so
+   * Called only when `search` actually changes, synchronously in the same debounce tick that updates `search`, so
    * callers can batch extra state (e.g. resetting a page number) into the
    * same React render instead of a separate effect — avoiding an extra
    * render/fetch cycle with a stale value in between.
@@ -19,10 +21,13 @@ interface UseDebouncedSearchOptions {
 export function useDebouncedSearch({
   minLength = DEFAULT_MIN_LENGTH,
   debounceMs = DEFAULT_DEBOUNCE_MS,
+  initialSearch = '',
   onChange,
 }: UseDebouncedSearchOptions = {}) {
-  const [searchInput, setSearchInput] = useState('');
-  const [search, setSearch] = useState('');
+  const [searchInput, setSearchInput] = useState(initialSearch);
+  const [search, setSearch] = useState(initialSearch);
+  const searchRef = useRef(search);
+  searchRef.current = search;
   const onChangeRef = useRef(onChange);
   onChangeRef.current = onChange;
 
@@ -30,8 +35,10 @@ export function useDebouncedSearch({
     const timer = setTimeout(() => {
       const trimmed = searchInput.trim();
       const next = trimmed.length >= minLength ? trimmed : '';
-      setSearch(next);
-      onChangeRef.current?.(next);
+      if (next !== searchRef.current) {
+        setSearch(next);
+        onChangeRef.current?.(next);
+      }
     }, debounceMs);
     return () => clearTimeout(timer);
   }, [searchInput, minLength, debounceMs]);
