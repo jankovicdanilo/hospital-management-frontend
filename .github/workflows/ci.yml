@@ -28,6 +28,7 @@ jobs:
       VITE_APPOINTMENT_SERVICE_URL: ${{ vars.VITE_APPOINTMENT_SERVICE_URL }}
       VITE_INVOICE_SERVICE_URL: ${{ vars.VITE_INVOICE_SERVICE_URL }}
       VITE_STATISTICS_SERVICE_URL: ${{ vars.VITE_STATISTICS_SERVICE_URL }}
+      VITE_CLINIC_TIME_ZONE: ${{ vars.VITE_CLINIC_TIME_ZONE }}
 
     steps:
       - name: Check out the code
@@ -42,11 +43,12 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Check that the six API addresses are set
+      - name: Check that the API addresses and clinic time zone are set
         run: |
           missing=0
           for v in VITE_AUTH_SERVICE_URL VITE_QUERY_SERVICE_SERVICE_URL VITE_COMMAND_SERVICE_SERVICE_URL \
-                   VITE_APPOINTMENT_SERVICE_URL VITE_INVOICE_SERVICE_URL VITE_STATISTICS_SERVICE_URL; do
+                   VITE_APPOINTMENT_SERVICE_URL VITE_INVOICE_SERVICE_URL VITE_STATISTICS_SERVICE_URL \
+                   VITE_CLINIC_TIME_ZONE; do
             if [ -z "${!v}" ]; then
               echo "::error::The repository variable $v is not set"
               missing=1
